@@ -27,6 +27,8 @@ python -m http.server 5178 -d dist   # prévia local em http://localhost:5178
 | Distribuição das estrelas | `distribuicao` em `content/fatos.json` |
 | Cores, fontes, espaços | `src/css/tokens.css` |
 | Comportamento (menu, horário, animações) | `src/js/main.js` |
+| Feriados (selo "Feriado · horario sujeto a cambios") | `horario.feriados` em `content/fatos.json` (atualizar todo ano) |
+| Fontes (reduzir de novo depois de trocar) | `python scripts/fontes.py` |
 | Sair da demonstração (liberar o Google) | `NOINDEX` em `scripts/build.mjs` |
 
 
@@ -42,5 +44,7 @@ python -m http.server 5178 -d dist   # prévia local em http://localhost:5178
 | [docs/06-plano-de-execucao.md](docs/06-plano-de-execucao.md) | Marcos e decisões aprovadas |
 | [docs/07-decisoes-tecnicas.md](docs/07-decisoes-tecnicas.md) | Decisões tomadas na construção |
 | [docs/08-historico-desenvolvimento.md](docs/08-historico-desenvolvimento.md) | O que foi entregue em cada marco |
+| [docs/09-guia-de-deploy.md](docs/09-guia-de-deploy.md) | Build, GitHub Pages, domínio e saída da demonstração |
+| [docs/10-entrega-final.md](docs/10-entrega-final.md) | Estado da entrega, pendências e manutenção |
 
 Autor: Carlos Amaral, Engenheiro de Software.

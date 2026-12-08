@@ -10,6 +10,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 96px; /* a barra fixa não cobre o elemento focado */
+  }
+}
 @media (min-width: 1024px) {
   html {
     font-size: 112.5%; /* 18px */

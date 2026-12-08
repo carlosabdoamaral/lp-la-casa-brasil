@@ -1,6 +1,6 @@
 # 01. Pesquisa da empresa: La Casa Brasil
 
-Levantamento de 2026-12-08, feito só com fontes públicas (ficha do Google Maps e perfil do Instagram). O dono ainda não foi contatado. Este documento complementa a pasta `briefing/` (brief, fontes, suposições e perguntas ao dono), que continua sendo a referência de origem de cada fato.
+Levantamento de 2026-12-08, feito só com fontes públicas (ficha do Google Maps e perfil do Instagram). Este documento complementa a pasta `briefing/` (brief, fontes, suposições e perguntas ao dono), que continua sendo a referência de origem de cada fato.
 
 ## 1. Dados confirmados
 
@@ -13,7 +13,7 @@ Levantamento de 2026-12-08, feito só com fontes públicas (ficha do Google Maps
 | Coordenadas | -33.4313598, -70.6363427 (Plus Code H997+FF Recoleta) | Maps |
 | Telefone | +56 9 5826 4404 | Maps (link `tel:+56958264404`) |
 | Horário | Terça a domingo, 12h às 21h. Segunda fechado | Maps e bio do Instagram |
-| Instagram | @lacasabrasilcl, 16,1 mil seguidores, 701 seguindo | Instagram |
+| Instagram | @lacasabrasilcl, 16,1 mil seguidores | Instagram |
 | Bio | "Restaurante Brasileño en Chile", "Martes a Domingo - 12h hasta 21h", "Pio nono 262 - Recoleta (Santiago)" | Instagram |
 | Destaques do perfil | DELIVERY, CLIENTES, UBICACIÓN | Instagram |
 | Avaliações | 4,8 com 219 avaliações (203/7/5/0/4) | Maps |
@@ -49,7 +49,6 @@ Ver `briefing/suposicoes.md` (S1 a S6). Acréscimos:
 
 - **S7.** A feijoada é recorrente em todo fim de semana. Evidência: dois fins de semana seguidos em out./nov. Não há post dizendo "todos os sábados".
 - **S8.** O público brasileiro e o turista brasileiro são relevantes. Evidência: o perfil aparece em reels de criadores brasileiros ("Saudade de Pipoca", 08/12; "Sobre o Chile - Passeios em Santiago e Atacama", 11/11). Reforça S3 (versão em português).
-- **S9.** A foto de grupo do reel de 04/11 mostra a equipe. Não confirmado. A foto foi tirada num evento externo, com um painel "30" ao fundo.
 
 ## 4. Informações pendentes (só o dono responde)
 
@@ -68,7 +67,7 @@ As 9 perguntas de `briefing/perguntas-dono.md`, com uma mudança de prioridade: 
 | `ig/post-2026-10-28-buffet.jpg` e `ig/post-2026-11-03-a.jpg` | 518×640 | Foto da feijoada com texto aplicado | Só referência. A foto original sem texto deve ser pedida |
 | `ig/post-2026-11-03-b.jpg`, `ig/post-2026-11-30.jpg` | 512×640 | Artes do menú ejecutivo (papel creme, verde-oliva, traço à mão) | Referência de identidade gráfica |
 | `ig/post-2026-10-28-promo-pitaya.jpg` | 512×640 | Arte de promoção | Referência de paleta e ilustração |
-| `ig/reel-2026-11-04.jpg` | 361×640 | Foto de grupo | Não usar sem confirmar (S9) |
+| `ig/reel-2026-11-04.jpg` | 361×640 | Foto de grupo | Não usar sem autorização |
 | `ig/perfil-logo.jpg` | 150×150 | Logo dentro do avatar | Referência para redesenho em SVG |
 
 Endereços de origem: `assets-origem/urls-ig.txt` e os links dos posts acima. As URLs do CDN do Instagram expiram.
@@ -80,11 +79,3 @@ Endereços de origem: `assets-origem/urls-ig.txt` e os links dos posts acima. As
 - Fotos de açaí e coxinha, os itens mais citados nas avaliações. Os destaques do Instagram (stories) exigem login.
 - Cardápio completo com preços (P1).
 - As 258 fotos do Maps: a vista sem login não permite baixar em alta resolução.
-
-## 6. Oportunidades identificadas
-
-1. Nenhum dos concorrentes brasileiros casuais verificados tem site encontrável (ver doc 03). Um site indexável com cardápio é diferencial real.
-2. A nota 4,8 com 219 avaliações é a melhor prova social do grupo local (Brasur 4,5, Muqueca 4,5).
-3. O conteúdo já existe no Instagram: fotos boas de pratos, legendas descritivas e uma rotina (executivo quinzenal, feijoada de fim de semana). O site organiza isso num lugar que o Google lê.
-4. Atendimento em português e público turista brasileiro (S2, S3, S8) justificam a versão em português.
-5. O executivo quinzenal muda a cada 15 dias, então o site precisa de um jeito simples de atualizar esse bloco.

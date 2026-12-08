@@ -10,16 +10,17 @@ const LARGURAS = {
   parrilla: [480, 800, 1088],
   'parmegiana-salon': [480, 800, 1184],
 };
-const PROPORCAO = { strogonoff: [3, 4], parrilla: [1088, 1344], 'parmegiana-salon': [1184, 1568] };
+// Dimensões reais do maior arquivo de cada foto (width/height do <img>)
+const TAMANHO = { strogonoff: [1800, 2400], parrilla: [1088, 1344], 'parmegiana-salon': [1184, 1568] };
 
 export function foto({ base, img, alt, sizes, pos = '50% 50%', classe = '' }) {
   const ws = LARGURAS[img];
   const lista = (ext) => ws.map((w) => `${base}img/${img}-${w}.${ext} ${w}w`).join(', ');
-  const [pw, ph] = PROPORCAO[img];
+  const [pw, ph] = TAMANHO[img];
   const meio = ws[Math.min(1, ws.length - 1)];
   return `<picture class="${classe}">
             <source type="image/avif" srcset="${lista('avif')}" sizes="${sizes}">
-            <img src="${base}img/${img}-${meio}.webp" srcset="${lista('webp')}" sizes="${sizes}" width="${pw * 100}" height="${ph * 100}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${pos}">
+            <img src="${base}img/${img}-${meio}.webp" srcset="${lista('webp')}" sizes="${sizes}" width="${pw}" height="${ph}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${pos}">
           </picture>`;
 }
 
@@ -71,6 +72,9 @@ export function secaoMesa(t, ctx) {
 export function secaoAlmuerzo(t, ctx) {
   const a = t.almuerzo;
   const ex = ctx.f.executivo;
+  // Também no build: depois da validade o HTML já sai sem preço (o JS cobre o intervalo até o próximo build)
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: ctx.f.horario.fuso }).format(new Date());
+  const vencido = hoje > ex.validoAte;
   const [ano, mes, dia] = ex.validoAte.split('-');
   const opcoes = a.opcoes
     .map((o, i) => `<li><span class="manuscrito">${esc(a.opcao)} ${i + 1}</span><p>${esc(o)}</p></li>`)
@@ -84,14 +88,14 @@ export function secaoAlmuerzo(t, ctx) {
             <p class="manuscrito almuerzo__mao">${esc(a.manuscrito)}</p>
           </div>
           <div class="almuerzo__corpo" data-validade="${ex.validoAte}">
-            <div class="almuerzo__com-preco">
+            ${vencido ? '' : `<div class="almuerzo__com-preco">
               <div class="carimbo" aria-hidden="true"><span>${esc(ex.preco)}</span></div>
               <p class="sr">${esc(ex.preco)}</p>
               <ol class="almuerzo__opcoes">${opcoes}</ol>
               <ul class="almuerzo__inclui">${a.inclui.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               <p class="almuerzo__dias"><strong>${esc(a.dias)}</strong> · ${esc(a.valido)} ${dia}/${mes}/${ano}</p>
-            </div>
-            <p class="almuerzo__sem-preco" hidden>${esc(a.semPreco)}</p>
+            </div>`}
+            <p class="almuerzo__sem-preco"${vencido ? '' : ' hidden'}>${esc(a.semPreco)}</p>
             <a class="botao botao--secundario" href="${ctx.f.instagram}" rel="noopener" target="_blank">${icone.ig}${esc(a.cta)}</a>
           </div>
         </div>
@@ -106,7 +110,7 @@ export function secaoFeijoada(t, ctx) {
         ${rotulo(fj.rotulo)}
         <h2 class="feijoada__titulo" id="feijoada-titulo">${fj.titulo
           .map((l, i) => `<span class="linha" data-revela style="--atraso:${i * 120}ms">${esc(l)}</span>`)
-          .join('')}</h2>
+          .join(' ')}</h2>
         <div class="feijoada__grade">
           <p class="feijoada__texto" data-revela>${esc(fj.texto)}</p>
           <div class="feijoada__acomp" data-revela>
@@ -158,7 +162,7 @@ export function secaoResenas(t, ctx) {
             <div class="citas__palco" aria-live="polite">${citas}</div>
             <div class="citas__controles">
               <button type="button" class="seta" data-cita="-1" aria-label="${esc(r.anterior)}"><span aria-hidden="true">←</span></button>
-              <span class="citas__pos" data-cita-pos>1 / ${r.citas.length}</span>
+              <span class="citas__pos"><span aria-hidden="true" data-cita-pos>1 / ${r.citas.length}</span><span class="sr" aria-live="polite" data-cita-sr data-de="${esc(t.ui.de)}">1 ${esc(t.ui.de)} ${r.citas.length}</span></span>
               <button type="button" class="seta" data-cita="1" aria-label="${esc(r.proxima)}"><span aria-hidden="true">→</span></button>
             </div>
             <a class="link-seta" href="${ctx.f.mapsUrl}" rel="noopener" target="_blank">${esc(r.cta)} <span aria-hidden="true">↗</span></a>
@@ -178,7 +182,7 @@ export function secaoCasa(t, ctx) {
         <div class="casa-sec__texto">
           ${rotulo(c.rotulo)}
           <h2 class="secao__titulo" id="casa-titulo" data-revela>${esc(c.titulo)}</h2>
-          <p class="secao__intro" data-revela>${esc(c.texto)}</p>
+          <p class="secao__intro" data-revela>${esc(c.texto)} «<span lang="es">${esc(c.frase)}</span>»${esc(c.posFrase)}</p>
           <p class="casa-sec__acesso" data-revela>${icone.roda}<span>${esc(c.acessivel)}</span></p>
         </div>
       </section>`;

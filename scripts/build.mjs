@@ -7,6 +7,8 @@ const IDIOMAS = [
   { codigo: 'es', pasta: '', base: './' },
   { codigo: 'pt', pasta: 'pt/', base: '../' },
 ];
+// Nome de cada idioma na própria língua (rótulo dos links ES / PT)
+const NOME_IDIOMA = { es: 'Español', pt: 'Português' };
 // Demonstração: fora do Google até o dono aprovar. Trocar para false na publicação definitiva.
 const NOINDEX = true;
 
@@ -75,11 +77,11 @@ function fragmentos(t, idioma) {
       (i) =>
         `<a href="${idioma.base}${i.pasta}" hreflang="${i.codigo}" lang="${i.codigo}"${
           i.codigo === idioma.codigo ? ' aria-current="page"' : ''
-        }>${i.codigo.toUpperCase()}</a>`,
+        } aria-label="${NOME_IDIOMA[i.codigo]}">${i.codigo.toUpperCase()}</a>`,
     ).join('<span aria-hidden="true">/</span>'),
     h1: t.hero.titulo
       .map((l, i) => `<span class="linha" style="--i:${i}"><span>${destaca(l)}</span></span>`)
-      .join(''),
+      .join(' '),
     secoes: secoes(t, { base: idioma.base, f: fatos, svg: svgs }),
     rodapeNav: t.ui.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join(''),
     dados: JSON.stringify({ ui: t.ui, horario: fatos.horario }).replace(/</g, '\\u003c'),
@@ -89,7 +91,10 @@ function fragmentos(t, idioma) {
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
-await cp('src/css', 'dist/css', { recursive: true });
+// Um único CSS (menos uma ida e volta antes do primeiro desenho)
+await mkdir('dist/css', { recursive: true });
+const css = await Promise.all(['tokens', 'base', 'secoes'].map((n) => readFile(`src/css/${n}.css`, 'utf8')));
+await writeFile('dist/css/site.css', css.join('\n'));
 await cp('src/js', 'dist/js', { recursive: true });
 
 for (const idioma of IDIOMAS) {
@@ -102,7 +107,12 @@ for (const idioma of IDIOMAS) {
     return marca.startsWith('{{{') ? valor : esc(valor);
   });
   await mkdir(`dist/${idioma.pasta}`, { recursive: true });
-  await writeFile(`dist/${idioma.pasta}index.html`, html);
+  // Links que abrem nova aba avisam o leitor de tela
+  const final = html.replace(
+    /(<a\b[^>]*target="_blank"[^>]*>)([\s\S]*?)<\/a>/g,
+    (_, abre, miolo) => `${abre}${miolo}<span class="sr"> ${esc(t.ui.novaAba)}</span></a>`,
+  );
+  await writeFile(`dist/${idioma.pasta}index.html`, final);
   console.log(`ok dist/${idioma.pasta}index.html`);
 }
 

@@ -30,3 +30,11 @@ Registro das decisões tomadas durante a construção. A arquitetura geral está
 | 2026-12-08 | Com `prefers-reduced-motion` todas as entradas, máscaras, traços, carimbo e contadores aparecem no estado final, sem movimento | Respeita a preferência do sistema. Nada fica escondido esperando animação |
 | 2026-12-08 | Celular deitado (até 1023 px de largura e até 540 px de altura): hero com texto e foto lado a lado | Na coluna única a foto ficava com 190 px e o selo girando cobria o prato |
 | 2026-12-08 | Links de texto em linha (nota no hero, telefone e Instagram no rodapé) com área de toque de 44 px por padding e margem negativa | Alvo confortável no celular sem mudar o desenho |
+| 2026-12-08 | Fraunces com o eixo SOFT fixado em 100 e as duas fontes reduzidas aos caracteres de es/pt (`scripts/fontes.py`, fonttools) | O site sempre usa SOFT 100: visual idêntico. Fraunces caiu de 121 KB para 59 KB e Caveat de 51 KB para 43 KB |
+| 2026-12-08 | Um único CSS no build (`dist/css/site.css`) e preload da foto do hero antes do da fonte | Menos uma ida e volta antes do primeiro desenho; a foto principal (LCP) não disputa banda com a fonte |
+| 2026-12-08 | Preço vencido some também no build, não só no navegador | Robôs, prévias de link e quem está sem JS também deixam de ver um preço vencido (desde o próximo build) |
+| 2026-12-08 | Selo de horário nos feriados do Chile mostra "Feriado · horario sujeto a cambios" (lista em `horario.feriados`) | A ficha do Maps avisa que o horário muda em feriados. O site não afirma aberto nem fechado nesses dias |
+| 2026-12-08 | Selo girando acompanha a rolagem em vez de girar sozinho; ponto do "Abierto" pulsa 4 vezes | Sem movimento contínuo de mais de 5 s (WCAG 2.2.2) |
+| 2026-12-08 | `--dende-claro` (#d6903a) para texto pequeno sobre oliva-escuro | O dende original dá 4,09:1 nesse fundo; o claro dá 4,8:1 |
+| 2026-12-08 | Links com `target="_blank"` recebem, no build, o aviso "(abre en una pestaña nueva)" só para leitor de tela | Um lugar só cuida de todos os links, inclusive os que vierem depois |
+| 2026-12-08 | Workflow do Pages com o Node puro e só `workflow_dispatch` até o Marco G | Pages ainda não está ativado: um push antes disso só geraria uma execução com erro |

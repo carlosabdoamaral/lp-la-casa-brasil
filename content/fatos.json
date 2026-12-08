@@ -30,7 +30,23 @@
     ],
     "abre": "12:00",
     "fecha": "21:00",
-    "fuso": "America/Santiago"
+    "fuso": "America/Santiago",
+    "_feriados": "Feriados do Chile (fixos e Semana Santa) até o fim de 2027. Nesses dias o selo avisa que o horário pode mudar. Atualizar todo ano.",
+    "feriados": [
+      "2026-12-08",
+      "2026-12-25",
+      "2027-01-01",
+      "2027-03-26",
+      "2027-03-27",
+      "2027-05-01",
+      "2027-05-21",
+      "2027-08-15",
+      "2027-09-18",
+      "2027-09-19",
+      "2027-11-01",
+      "2027-12-08",
+      "2027-12-25"
+    ]
   },
   "siteUrl": "https://carlosabdoamaral.github.io/lp-la-casa-brasil/",
   "rotaUrl": "https://www.google.com/maps/dir/?api=1&destination=-33.4313598,-70.6363427",

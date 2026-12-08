@@ -27,7 +27,7 @@ function atualizaStatus() {
   const abre = emMinutos(horario.abre);
   const fecha = emMinutos(horario.fecha);
   const abertoHoje = horario.dias.includes(dia);
-  const aberto = abertoHoje && minutos >= abre && minutos < fecha;
+  let aberto = abertoHoje && minutos >= abre && minutos < fecha;
   let texto;
   if (aberto) {
     texto = [ui.abierto, `${ui.hasta} ${horario.fecha}`];
@@ -43,6 +43,16 @@ function atualizaStatus() {
     }
     texto = [ui.cerrado, `${ui.abre} ${quando} ${horario.abre}`];
   }
+  // Feriado do Chile: o Maps avisa que o horário pode mudar, então o selo não afirma aberto nem fechado
+  const dataHoje = new Intl.DateTimeFormat('en-CA', { timeZone: horario.fuso }).format(new Date());
+  if ((horario.feriados || []).includes(dataHoje)) {
+    texto = [ui.feriado, ui.feriadoDetalhe];
+    aberto = null;
+  }
+  // aria-live: só reescreve quando muda, para o leitor de tela não repetir a cada minuto
+  const chave = texto.join('|');
+  if (selo.dataset.chave === chave) return;
+  selo.dataset.chave = chave;
   selo.dataset.aberto = String(aberto);
   // A segunda parte some em telas estreitas (CSS); o leitor de tela recebe tudo
   const alvo = selo.querySelector('[data-status-texto]');
@@ -60,7 +70,7 @@ setInterval(atualizaStatus, 60_000);
 /* Menu em tela cheia: foco preso, Esc fecha, fundo inerte */
 const menu = document.querySelector('[data-menu]');
 const botaoMenu = document.querySelector('[data-abre-menu]');
-const fundo = [document.querySelector('main'), document.querySelector('footer'), document.querySelector('.topo')];
+const fundo = ['main', 'footer', '.topo', '.barra-movel', '.pular'].map((s) => document.querySelector(s));
 let ultimoFoco = null;
 
 function abreMenu() {
@@ -140,7 +150,7 @@ if (barra && ctasHero) {
 
 /* Entrada do hero: espera as fontes para não pular a linha do título */
 const hero = document.querySelector('.hero');
-Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]).then(() =>
+Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 500))]).then(() =>
   requestAnimationFrame(() => hero.classList.add('pronto')),
 );
 
@@ -151,12 +161,15 @@ if (!reduzMovimento) {
     fator: Number(el.dataset.parallax),
     base: getComputedStyle(el).transform === 'none' ? '' : getComputedStyle(el).transform,
   }));
+  const selo = document.querySelector('.selo-giro > svg');
   let pedido = 0;
   const aplica = () => {
     pedido = 0;
     const y = scrollY;
     if (y > innerHeight * 1.5) return;
     for (const c of camadas) c.el.style.transform = `translate3d(0, ${(y * c.fator).toFixed(1)}px, 0) ${c.base}`;
+    // O selo gira com a rolagem: para quando a pessoa para (sem movimento contínuo)
+    if (selo) selo.style.rotate = `${(y * 0.25).toFixed(1)}deg`;
   };
   addEventListener('scroll', () => (pedido ||= requestAnimationFrame(aplica)), { passive: true });
 }
@@ -181,6 +194,8 @@ document.querySelectorAll('[data-citas]').forEach((bloco) => {
       atual = (atual + Number(b.dataset.cita) + citas.length) % citas.length;
       citas[atual].hidden = false;
       pos.textContent = `${atual + 1} / ${citas.length}`;
+      const sr = bloco.querySelector('[data-cita-sr]');
+      sr.textContent = `${atual + 1} ${sr.dataset.de} ${citas.length}`;
     }),
   );
 });
@@ -194,6 +209,7 @@ document.querySelectorAll('[data-mapa]').forEach((mapa) => {
     iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     mapa.replaceChildren(iframe);
+    iframe.focus(); // o botão sumiu: o foco não pode cair no body
     mapa.classList.add('mapa--carregado');
   });
 });

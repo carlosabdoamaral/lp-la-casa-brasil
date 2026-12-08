@@ -90,3 +90,37 @@ Capturas da página inteira (com movimento reduzido):
 - `docs/capturas/marco-e-deitado-844-es.jpg`
 
 O script de captura ficou fora do repositório (ferramenta local, não faz parte do site).
+
+## Marco F: SEO, auditorias e preparo do deploy (2026-12-08)
+
+Três auditorias feitas por subagentes, só leitura, sem instalar ferramentas: acessibilidade (WCAG 2.2 AA), desempenho e verificação de fatos.
+
+Fatos (corrigido):
+- "Arroz, farofa, porotos y papas hilo acompañan estos tres platos" era falso (cada prato tem acompanhamento diferente). Trocado por "Cada uno llega a la mesa con sus acompañamientos".
+- "Tres clásicos de la carta" virou "Tres platos de la casa" (o cardápio completo não foi visto).
+- "Bandera de Brasil hecha de plantas" saiu (sem fonte além de um reel; pergunta ao dono).
+- "El menú ejecutivo también está en PedidosYa" era de novembro. Agora: "También están en PedidosYa".
+- Feijoada: "Cuando hay feijoada, la carta es especial" (não afirma que é todo fim de semana).
+- Acessibilidade com os rótulos do Maps (entrada, assentos e banheiros). Frase "te sientes como en casa" atribuída a uma cliente, não a todos.
+- Selo de horário passa a conhecer os feriados do Chile. Preço vencido some também no build.
+- Docs públicos: saíram as notas comerciais (oportunidades, "dono não contatado", inferência sobre a equipe). Foram para `briefing/` (privado).
+- Mantido com aviso: duas citações terminam em "…" porque o Google só mostra o começo sem login. O texto citado é literal.
+
+Acessibilidade (corrigido):
+- Status com `aria-live` repetia o anúncio a cada minuto. Agora só escreve quando muda.
+- Contraste: links de idioma (2,69:1, sem opacidade agora), dende sobre oliva-escuro em texto pequeno (agora 4,8:1), contorno de foco na barra do celular e no mapa (creme).
+- Detalhe do selo continua para o leitor de tela no celular. Foco vai para o mapa quando ele carrega. Menu aberto deixa a barra do celular e o link de pular inertes.
+- Barra do celular escondida não recebe foco. Cabeçalho reaparece ao receber foco. `scroll-padding-bottom` para a barra não cobrir o foco.
+- Contador do menu fora do nome do link, "1 de 3" no carrossel, estrela sem leitura, nomes "Español"/"Português" nos links ES/PT, navs com nomes diferentes, aviso de nova aba, `lang="es"` na frase citada na página pt, espaço entre as linhas dos títulos, `tabindex="-1"` no destino do link de pular.
+- Movimento contínuo: selo gira com a rolagem; ponto pulsa 4 vezes.
+
+Desempenho (corrigido):
+- Fontes: 172 KB para 122 KB (ver doc 07). CSS em um arquivo. Preload da foto do hero antes da fonte. `sizes` da foto do hero de acordo com o layout. `width`/`height` reais nas fotos. Espera pelas fontes no hero de 900 ms para 500 ms.
+- Não feito: CSS crítico inline e nomes com hash (ganho pequeno para uma página).
+
+SEO:
+- `og:type` corrigido para `website`. Canonical, hreflang (es, pt, x-default), Open Graph, JSON-LD `Restaurant`, sitemap e `noindex` da demonstração conferidos.
+
+Validado no navegador: 320 px sem rolagem horizontal, menu com fundo inerte, carrossel anunciando "2 de 3", foco no iframe do mapa, selo "Feriado · horário sujeito a mudanças" hoje (08/12), 11 links com aviso de nova aba em cada idioma, console sem erros.
+
+Não verificado: leitor de tela real (NVDA/VoiceOver) e Lighthouse, porque instalar ferramentas de teste está fora das regras do projeto.

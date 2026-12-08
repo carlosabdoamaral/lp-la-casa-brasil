@@ -22,13 +22,13 @@ O projeto anterior (`lp-trapiche-das-ostras`) usava Vue, Vitest, Playwright e Li
 |---|---|
 | Marcação | HTML semântico, um modelo `src/template.html` com marcadores `{{chave}}` |
 | Conteúdo | `content/es.json` e `content/pt.json` (mesmo schema). Fatos comuns (endereço, telefone, horário, nota) ficam em `content/fatos.json`, uma só vez |
-| Estilo | CSS puro com custom properties (`src/css/tokens.css`, `base.css`, `secoes.css`), sem pré-processador |
+| Estilo | CSS puro com custom properties (`src/css/tokens.css`, `base.css`, `secoes.css`), sem pré-processador. O build junta os três em `dist/css/site.css` |
 | Comportamento | JS puro em módulo (`src/js/main.js`): menu, selo aberto agora, reveal por IntersectionObserver, contador, parallax leve. Sem bibliotecas |
-| Gerador | `scripts/build.mjs` (Node 20, sem dependências): lê o modelo e os JSONs, escreve `dist/index.html` e `dist/pt/index.html`, copia assets e gera `sitemap.xml` e `robots.txt` |
+| Gerador | `scripts/build.mjs` (Node 22, sem dependências): lê o modelo e os JSONs, escreve `dist/index.html` e `dist/pt/index.html`, copia assets e gera `sitemap.xml` e `robots.txt` |
 | Imagens | `scripts/imagens.mjs` com `sharp` (única dependência de desenvolvimento), rodado localmente: gera AVIF e WebP em 480, 800, 1200 e 1800 px em `public/img/`, que é versionada. O CI não processa imagens |
 | Fontes | Fraunces, Figtree e Caveat em WOFF2, com subconjunto latino, servidas do próprio site com `font-display: swap` |
 | Mapa | Link para o Google Maps e imagem estática do mapa. Sem iframe pesado na carga inicial (o iframe entra só se o visitante clicar) |
-| Deploy | GitHub Actions: `npm ci`, `npm run build` e publicação de `dist/` no GitHub Pages |
+| Deploy | GitHub Actions: `node scripts/build.mjs` (sem `npm install`) e publicação de `dist/` no GitHub Pages. Ver doc 09 |
 
 ## 3. Estrutura do repositório
 
@@ -44,7 +44,7 @@ lp-la-casa-brasil/
 │  └─ svg/              logo.svg (telhado + nome), folhas.svg, telhado.svg
 ├─ public/              fontes, favicon, og-image, robots.txt
 ├─ assets-origem/       originais baixados (fora do build). Não vão ao repositório público
-├─ scripts/             build.mjs, imagens.mjs
+├─ scripts/             build.mjs, secoes.mjs, imagens.mjs, fontes.py
 ├─ .github/workflows/pages.yml
 └─ README.md
 ```

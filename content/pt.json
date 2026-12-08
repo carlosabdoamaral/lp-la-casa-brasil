@@ -55,7 +55,14 @@
         "href": "#llegar",
         "label": "Como chegar"
       }
-    ]
+    ],
+    "feriado": "Feriado",
+    "feriadoDetalhe": "horário sujeito a mudanças",
+    "secoesLabel": "Seções",
+    "secoesRodape": "Seções do site",
+    "langRodape": "Mudar idioma",
+    "novaAba": "(abre em uma nova aba)",
+    "de": "de"
   },
   "hero": {
     "eyebrow": "Restaurante brasileiro · Bellavista, Santiago",
@@ -79,8 +86,8 @@
   },
   "mesa": {
     "rotulo": "01 · A mesa",
-    "titulo": "Três clássicos do cardápio.",
-    "intro": "Arroz branco, farofa, feijão e batata palha crocante acompanham estes três pratos da casa.",
+    "titulo": "Três pratos da casa.",
+    "intro": "Cada um chega à mesa com seus acompanhamentos, como se come no Brasil.",
     "pratos": [
       {
         "nome": "Parrilla de la Casa",
@@ -104,7 +111,7 @@
         "pos": "55% 70%"
       }
     ],
-    "mencionados": "O mais citado nas avaliações do Google:",
+    "mencionados": "Alguns dos pratos mais citados nas avaliações do Google:",
     "temas": [
       {
         "nome": "açaí",
@@ -165,7 +172,7 @@
       "vinagrete apimentado"
     ],
     "aviso": "Quantidade limitada e sem reservas.",
-    "carta": "Nesses dias o cardápio é especial: feijoada, parrillas (Clásico Brasileño e Parrilla de la Casa), entradas, sobremesas e bebidas.",
+    "carta": "Quando tem feijoada, o cardápio é especial: feijoada, parrillas (Clásico Brasileño e Parrilla de la Casa), entradas, sobremesas e bebidas.",
     "datas": "Tem feijoada neste fim de semana? As datas saem no Instagram.",
     "cta": "Ver datas no Instagram"
   },
@@ -200,10 +207,12 @@
   "casa": {
     "rotulo": "05 · A casa",
     "titulo": "Como em casa, na Pío Nono",
-    "texto": "Banco de couro, quadros na parede e uma bandeira do Brasil feita de plantas. Quem já foi resume assim no Google: «te sientes como en casa» (você se sente em casa).",
-    "acessivel": "Entrada, salão e banheiros acessíveis para cadeira de rodas.",
+    "texto": "Banco de couro e quadros na parede. Como escreveu uma cliente no Google:",
+    "acessivel": "Entrada, assentos e banheiros acessíveis para cadeira de rodas, segundo o Google Maps.",
     "alt": "Salão da La Casa Brasil com banco de couro e quadros na parede",
-    "pos": "50% 12%"
+    "pos": "50% 12%",
+    "frase": "te sientes como en casa",
+    "posFrase": " (você se sente em casa)."
   },
   "llegar": {
     "rotulo": "06 · Como chegar",
@@ -223,7 +232,7 @@
     "feriados": "Em feriados o horário pode mudar.",
     "contatoTitulo": "Contato",
     "deliveryTitulo": "Para viagem ou delivery",
-    "delivery": "Peça para retirar ou receber em casa pela ficha do Google Maps. O prato executivo também está no PedidosYa, com preços ajustados ao app.",
+    "delivery": "Peça para retirar ou receber em casa pela ficha do Google Maps. Também estão no PedidosYa.",
     "pedir": "Pedir pelo Google Maps",
     "abrirMapa": "Abrir no Google Maps",
     "carregarMapa": "Mostrar o mapa aqui",
