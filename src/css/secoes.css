@@ -78,7 +78,7 @@
 .idiomas a {
   display: inline-grid;
   place-items: center;
-  min-width: 32px;
+  min-width: 44px;
   min-height: 44px;
   text-decoration: none;
   opacity: 0.6;
@@ -316,6 +316,10 @@
   border-left: 1px solid var(--linha);
 }
 .hero__fatos a {
+  /* área de toque de 44 px sem mexer no layout */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
   text-decoration: none;
 }
 .hero__fatos a:hover {
@@ -563,6 +567,11 @@
 }
 .rodape a {
   text-underline-offset: 4px;
+}
+.rodape address a {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
 }
 .rodape :focus-visible {
   outline-color: var(--dende);
@@ -1277,7 +1286,7 @@
 }
 .rodape__nav a {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
   text-decoration: none;
   opacity: 0.85;
@@ -1340,4 +1349,39 @@
 .feijoada__folha .traco,
 .mapa__telhado .traco {
   transition-duration: 2200ms;
+}
+
+/* Celular deitado (pouca altura): hero volta a ter texto e foto lado a lado */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: var(--e-6);
+    padding-top: calc(72px + var(--e-4));
+    padding-bottom: var(--e-7);
+  }
+  .hero__texto {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .hero__foto {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 64svh);
+    margin: var(--e-5) auto 0;
+  }
+  .hero__titulo {
+    font-size: 11cqi;
+  }
+  .selo-giro {
+    top: auto;
+    bottom: -4%;
+    right: -18px;
+    width: 84px;
+  }
+  .selo-giro text {
+    font-size: 15px;
+  }
 }

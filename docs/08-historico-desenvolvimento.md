@@ -69,3 +69,24 @@ Entregue:
 Validado no navegador (prévia local):
 - 1440×900 (es) e 375×812 (pt). Contadores terminam em "4,8" e "219". Sem rolagem horizontal. Console sem erros.
 - Movimento reduzido: conferido no código (CSS em `base.css` e JS em `main.js`). A prévia não permite simular a preferência do sistema; dá para conferir no celular ativando "Reduzir movimento".
+
+## Marco E: acabamento responsivo (2026-12-08)
+
+Varredura feita em 320, 375, 600, 768, 844×390 (celular deitado), 1024, 1440 e 1920 px.
+
+Corrigido:
+- Celular deitado: o hero empilhado deixava a foto com 190 px e o selo cobria o prato. Agora texto e foto ficam lado a lado.
+- Alvos de toque abaixo de 44 px: seletor de idioma (32 px de largura), links da navegação do rodapé (36 px), telefone e Instagram do rodapé e nota do hero (cerca de 20 px de altura). Todos com 44 px agora.
+
+Conferido sem mudança:
+- Nenhuma largura tem rolagem horizontal. Em 320 px nada vaza.
+- Em 1920 px o conteúdo fica centralizado na largura máxima e a feijoada ocupa a tela inteira.
+
+Movimento reduzido conferido de verdade: capturas feitas no Chrome headless com `prefers-reduced-motion: reduce` emulado pelo protocolo de depuração. Todas as seções aparecem completas, contadores no valor final e traços desenhados, sem precisar rolar.
+
+Capturas da página inteira (com movimento reduzido):
+- `docs/capturas/marco-e-pagina-1440-es.jpg`
+- `docs/capturas/marco-e-pagina-390-pt.jpg`
+- `docs/capturas/marco-e-deitado-844-es.jpg`
+
+O script de captura ficou fora do repositório (ferramenta local, não faz parte do site).

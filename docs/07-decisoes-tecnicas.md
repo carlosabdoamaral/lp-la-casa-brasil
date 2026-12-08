@@ -28,3 +28,5 @@ Registro das decisões tomadas durante a construção. A arquitetura geral está
 | 2026-12-08 | Movimento só com CSS (transições) e `IntersectionObserver`, sem biblioteca de animação | Os efeitos são entradas únicas. Uma biblioteca pesaria mais que o próprio JS do site |
 | 2026-12-08 | Contadores (4,8 e 219) começam do zero no navegador e terminam no valor real. O HTML já traz o número certo | Sem JS, para robôs e com movimento reduzido, o número aparece direto |
 | 2026-12-08 | Com `prefers-reduced-motion` todas as entradas, máscaras, traços, carimbo e contadores aparecem no estado final, sem movimento | Respeita a preferência do sistema. Nada fica escondido esperando animação |
+| 2026-12-08 | Celular deitado (até 1023 px de largura e até 540 px de altura): hero com texto e foto lado a lado | Na coluna única a foto ficava com 190 px e o selo girando cobria o prato |
+| 2026-12-08 | Links de texto em linha (nota no hero, telefone e Instagram no rodapé) com área de toque de 44 px por padding e margem negativa | Alvo confortável no celular sem mudar o desenho |
