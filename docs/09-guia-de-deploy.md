@@ -28,13 +28,7 @@ Os caminhos são relativos (`./` no espanhol e `../` no português). O site func
    ```
    gh api -X POST repos/carlosabdoamaral/lp-la-casa-brasil/pages -f build_type=workflow
    ```
-2. Em `.github/workflows/pages.yml`, acrescentar o gatilho de push:
-   ```yaml
-   on:
-     push:
-       branches: [main]
-     workflow_dispatch:
-   ```
+2. O workflow roda a cada push em `main` e também à mão.
 3. Fazer push em `main` (ou rodar o workflow à mão em Actions > Publicar no GitHub Pages > Run workflow).
 
 O workflow tem dois jobs: `build` (gera `dist/` e envia como artefato) e `deploy` (publica no ambiente `github-pages`). Permissões mínimas: `contents: read`, `pages: write`, `id-token: write`.

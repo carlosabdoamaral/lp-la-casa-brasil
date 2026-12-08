@@ -3,7 +3,8 @@
 name: Publicar no GitHub Pages
 
 on:
-  # Marco G: acrescentar "push: branches: [main]" quando o Pages for ativado.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
