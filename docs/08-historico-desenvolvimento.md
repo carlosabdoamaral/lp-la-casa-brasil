@@ -54,3 +54,18 @@ Pendente:
 - Contadores, barras e entradas das seções com animação, e verificação com `prefers-reduced-motion` (Marco D).
 - Link direto do PedidosYa (a página pede CAPTCHA, não foi contornada). Hoje o botão de pedido aponta para a ficha do Maps.
 - Perguntas ao dono: feijoada é todo fim de semana? A bandeira de plantas continua no salão? WhatsApp?
+
+## Marco D: animações (2026-12-08)
+
+Entregue:
+- Títulos das seções e as duas linhas da feijoada sobem de dentro de uma máscara.
+- Fotos dos pratos entram em sequência e o enquadramento abre levemente.
+- Selo de preço do almuerzo "carimba" depois que o papel aparece.
+- Nota 4,8 e total de 219 avaliações contam até o valor real. Barras das estrelas crescem uma depois da outra.
+- Foto do salão sobe na forma de casa enquanto o telhado se desenha.
+- Folha da feijoada e telhado do mapa se desenham devagar.
+- Corrigido: telhados com `data-desenha` no próprio elemento não desenhavam (faltava o seletor `.pronto[data-desenha]`).
+
+Validado no navegador (prévia local):
+- 1440×900 (es) e 375×812 (pt). Contadores terminam em "4,8" e "219". Sem rolagem horizontal. Console sem erros.
+- Movimento reduzido: conferido no código (CSS em `base.css` e JS em `main.js`). A prévia não permite simular a preferência do sistema; dá para conferir no celular ativando "Reduzir movimento".

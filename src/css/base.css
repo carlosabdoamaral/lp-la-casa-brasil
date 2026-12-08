@@ -166,6 +166,7 @@ button {
   transition: stroke-dashoffset var(--lento) var(--curva-desenho);
 }
 .js .pronto [data-desenha] .traco,
+.js .pronto[data-desenha] .traco,
 .js .pronto.hero .traco,
 .js .pronto .hero .traco {
   stroke-dashoffset: 0;
@@ -203,5 +204,15 @@ button {
   }
   .traco {
     stroke-dashoffset: 0 !important;
+  }
+  .js .secao__titulo[data-revela],
+  .js .feijoada__titulo .linha[data-revela],
+  .js .casa--revela {
+    clip-path: none !important;
+  }
+  .js .prato__foto img,
+  .js .almuerzo__papel .carimbo {
+    opacity: 1 !important;
+    scale: 1 !important;
   }
 }

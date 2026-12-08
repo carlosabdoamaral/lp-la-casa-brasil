@@ -197,3 +197,37 @@ document.querySelectorAll('[data-mapa]').forEach((mapa) => {
     mapa.classList.add('mapa--carregado');
   });
 });
+
+/* Contadores: a nota e o total de avaliações contam até o valor real ao aparecer.
+   O HTML já traz o número certo; sem JS ou com movimento reduzido nada muda. */
+if (!reduzMovimento) {
+  const formata = (n, decimais) =>
+    new Intl.NumberFormat(document.documentElement.lang, {
+      minimumFractionDigits: decimais,
+      maximumFractionDigits: decimais,
+    }).format(n);
+  const conta = (el) => {
+    const alvo = Number(el.dataset.conta);
+    const decimais = Number(el.dataset.decimais || 0);
+    const duracao = 1400;
+    const inicio = performance.now();
+    const passo = (agora) => {
+      const t = Math.min((agora - inicio) / duracao, 1);
+      const suave = 1 - Math.pow(1 - t, 3);
+      el.textContent = formata(alvo * suave, decimais);
+      if (t < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const obsConta = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        conta(e.target);
+        obsConta.unobserve(e.target);
+      }
+    },
+    { rootMargin: '0px 0px -15% 0px' },
+  );
+  document.querySelectorAll('[data-conta]').forEach((el) => obsConta.observe(el));
+}

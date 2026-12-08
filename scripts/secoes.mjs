@@ -102,7 +102,7 @@ export function secaoFeijoada(t, ctx) {
   const fj = t.feijoada;
   return `
       <section class="secao feijoada" id="feijoada" aria-labelledby="feijoada-titulo">
-        <div class="feijoada__folha" aria-hidden="true">${ctx.svg.folha}</div>
+        <div class="feijoada__folha" aria-hidden="true" data-desenha>${ctx.svg.folha}</div>
         ${rotulo(fj.rotulo)}
         <h2 class="feijoada__titulo" id="feijoada-titulo">${fj.titulo
           .map((l, i) => `<span class="linha" data-revela style="--atraso:${i * 120}ms">${esc(l)}</span>`)
@@ -215,7 +215,7 @@ export function secaoLlegar(t, ctx) {
         </div>
         <div class="mapa" data-mapa data-src="${esc(mapa)}" data-titulo="${esc(l.mapaTitulo)}" data-revela>
           <div class="mapa__capa">
-            <div class="mapa__telhado">${ctx.svg.telhado}</div>
+            <div class="mapa__telhado" data-desenha>${ctx.svg.telhado}</div>
             <p class="mapa__endereco">${esc(f.endereco)}</p>
             <button type="button" class="botao botao--claro" data-carrega-mapa>${icone.pin}${esc(l.carregarMapa)}</button>
             <p class="mapa__aviso">${esc(l.mapaAviso)}</p>

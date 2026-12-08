@@ -25,3 +25,6 @@ Registro das decisões tomadas durante a construção. A arquitetura geral está
 | 2026-12-08 | Avaliações em espanhol também na página em português, com `lang="es"` e aviso "Avaliações no original" | Citação literal não se traduz. O `lang` faz o leitor de tela pronunciar certo |
 | 2026-12-08 | Carrossel de citações manual (setas e posição "1 / 3"), sem rotação automática | Rotação automática atrapalha a leitura e o leitor de tela |
 | 2026-12-08 | No celular e tablet os pratos viram faixa horizontal com `scroll-snap` | Três fotos grandes empilhadas ocupariam três telas |
+| 2026-12-08 | Movimento só com CSS (transições) e `IntersectionObserver`, sem biblioteca de animação | Os efeitos são entradas únicas. Uma biblioteca pesaria mais que o próprio JS do site |
+| 2026-12-08 | Contadores (4,8 e 219) começam do zero no navegador e terminam no valor real. O HTML já traz o número certo | Sem JS, para robôs e com movimento reduzido, o número aparece direto |
+| 2026-12-08 | Com `prefers-reduced-motion` todas as entradas, máscaras, traços, carimbo e contadores aparecem no estado final, sem movimento | Respeita a preferência do sistema. Nada fica escondido esperando animação |

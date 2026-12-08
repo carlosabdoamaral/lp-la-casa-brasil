@@ -1286,3 +1286,58 @@
   opacity: 1;
   text-decoration: underline;
 }
+
+/* ───────────── Movimento das seções (Marco D) ───────────── */
+/* Títulos: o texto sobe de dentro de uma máscara */
+.js .secao__titulo[data-revela],
+.js .feijoada__titulo .linha[data-revela] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.35em);
+  transition:
+    clip-path 900ms var(--curva-saida),
+    transform 900ms var(--curva-saida),
+    opacity 400ms ease;
+  transition-delay: var(--atraso, 0ms);
+}
+.js .secao__titulo[data-revela].visivel,
+.js .feijoada__titulo .linha[data-revela].visivel {
+  clip-path: inset(-0.3em -0.2em -0.3em -0.2em);
+  transform: none;
+}
+
+/* Fotos dos pratos: o enquadramento abre levemente ao entrar */
+.js .prato[data-revela] .prato__foto img {
+  scale: 1.12;
+  transition:
+    scale 1400ms var(--curva-saida),
+    transform 900ms var(--curva-saida);
+  transition-delay: var(--atraso, 0ms);
+}
+.js .prato[data-revela].visivel .prato__foto img {
+  scale: 1;
+}
+
+/* Selo de preço: carimbado depois que o papel aparece */
+.js .almuerzo__papel[data-revela] .carimbo {
+  opacity: 0;
+  scale: 1.5;
+  transition:
+    opacity 260ms ease 500ms,
+    scale 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 500ms;
+}
+.js .almuerzo__papel[data-revela].visivel .carimbo {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Barras das estrelas: uma depois da outra */
+.barras li:nth-child(2) .barra__valor { transition-delay: 80ms; }
+.barras li:nth-child(3) .barra__valor { transition-delay: 160ms; }
+.barras li:nth-child(4) .barra__valor { transition-delay: 240ms; }
+.barras li:nth-child(5) .barra__valor { transition-delay: 320ms; }
+
+/* Folha da feijoada e telhado do mapa: traço desenhado mais devagar */
+.feijoada__folha .traco,
+.mapa__telhado .traco {
+  transition-duration: 2200ms;
+}
