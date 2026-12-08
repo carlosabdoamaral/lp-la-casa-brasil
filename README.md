@@ -21,7 +21,10 @@ python -m http.server 5178 -d dist   # prévia local em http://localhost:5178
 |---|---|
 | Endereço, telefone, horário, nota, links | `content/fatos.json` |
 | Textos em espanhol / português | `content/es.json` / `content/pt.json` |
-| Estrutura HTML | `src/template.html` |
+| Estrutura HTML (cabeçalho, menu, hero, rodapé) | `src/template.html` |
+| HTML das seções 1 a 6 (mesa até cómo llegar) | `scripts/secoes.mjs` |
+| Preço e validade do menú ejecutivo | `executivo` em `content/fatos.json` (depois da data o preço some sozinho) |
+| Distribuição das estrelas | `distribuicao` em `content/fatos.json` |
 | Cores, fontes, espaços | `src/css/tokens.css` |
 | Comportamento (menu, horário, animações) | `src/js/main.js` |
 | Sair da demonstração (liberar o Google) | `NOINDEX` em `scripts/build.mjs` |

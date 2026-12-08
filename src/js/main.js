@@ -160,3 +160,40 @@ if (!reduzMovimento) {
   };
   addEventListener('scroll', () => (pedido ||= requestAnimationFrame(aplica)), { passive: true });
 }
+
+/* Menú ejecutivo: depois da data de validade mostra a versão sem preço */
+document.querySelectorAll('[data-validade]').forEach((el) => {
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: horario.fuso }).format(new Date());
+  if (hoje > el.dataset.validade) {
+    el.querySelector('.almuerzo__com-preco')?.remove();
+    el.querySelector('.almuerzo__sem-preco').hidden = false;
+  }
+});
+
+/* Citações das avaliações: troca manual, sem rotação automática */
+document.querySelectorAll('[data-citas]').forEach((bloco) => {
+  const citas = [...bloco.querySelectorAll('.cita')];
+  const pos = bloco.querySelector('[data-cita-pos]');
+  let atual = 0;
+  bloco.querySelectorAll('[data-cita]').forEach((b) =>
+    b.addEventListener('click', () => {
+      citas[atual].hidden = true;
+      atual = (atual + Number(b.dataset.cita) + citas.length) % citas.length;
+      citas[atual].hidden = false;
+      pos.textContent = `${atual + 1} / ${citas.length}`;
+    }),
+  );
+});
+
+/* Mapa: o iframe do Google só carrega quando a pessoa pede */
+document.querySelectorAll('[data-mapa]').forEach((mapa) => {
+  mapa.querySelector('[data-carrega-mapa]').addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = mapa.dataset.src;
+    iframe.title = mapa.dataset.titulo;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    mapa.replaceChildren(iframe);
+    mapa.classList.add('mapa--carregado');
+  });
+});

@@ -18,3 +18,10 @@ Registro das decisões tomadas durante a construção. A arquitetura geral está
 | 2026-12-08 | `meta robots noindex` na demonstração, com `robots.txt` liberado | O Google precisa rastrear a página para ler o `noindex`. Trocar `NOINDEX` para `false` em `scripts/build.mjs` na publicação definitiva |
 | 2026-12-08 | "Cómo llegar" aponta para `https://maps.google.com/?cid=14631360860757812582` | CID da ficha do Maps. Conferido: abre "La Casa Brasil" em Pío Nono 262 |
 | 2026-12-08 | Sem testes automatizados e sem ferramentas de teste no repositório | Regra do projeto. A validação é feita no navegador |
+| 2026-12-08 | HTML das seções gerado por funções em `scripts/secoes.mjs`, uma por seção | As seções repetem estruturas (pratos, opções, citações, horário). Em funções, os dois idiomas saem do mesmo código |
+| 2026-12-08 | Preço do menú ejecutivo ($9.990) com data de validade (`executivo.validoAte`). Depois da data, o navegador troca pela versão sem preço | Aprovado por Carlos. O preço muda a cada 15 dias e o site não pode mostrar um valor vencido |
+| 2026-12-08 | Mapa do Google carregado só quando a pessoa toca em "Mostrar el mapa aquí" | Nada de terceiros carrega sem ação da pessoa. A página fica leve |
+| 2026-12-08 | "Cómo llegar" passa a abrir a rota no Maps (`rotaUrl`, coordenadas da ficha). A ficha continua no link "Abrir en Google Maps" | No celular a rota é o que a pessoa quer ao tocar no botão |
+| 2026-12-08 | Avaliações em espanhol também na página em português, com `lang="es"` e aviso "Avaliações no original" | Citação literal não se traduz. O `lang` faz o leitor de tela pronunciar certo |
+| 2026-12-08 | Carrossel de citações manual (setas e posição "1 / 3"), sem rotação automática | Rotação automática atrapalha a leitura e o leitor de tela |
+| 2026-12-08 | No celular e tablet os pratos viram faixa horizontal com `scroll-snap` | Três fotos grandes empilhadas ocupariam três telas |

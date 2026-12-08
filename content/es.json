@@ -17,23 +17,53 @@
     "abre": "abre",
     "hoy": "hoy",
     "manana": "mañana",
-    "diasSemana": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    "diasSemana": [
+      "domingo",
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado"
+    ],
     "llamar": "Llamar",
     "contato": "Contacto rápido",
     "comoLlegar": "Cómo llegar",
     "instagram": "Instagram",
     "nav": [
-      { "href": "#mesa", "label": "La mesa" },
-      { "href": "#almuerzo", "label": "Almuerzo" },
-      { "href": "#feijoada", "label": "Feijoada" },
-      { "href": "#resenas", "label": "Reseñas" },
-      { "href": "#casa", "label": "La casa" },
-      { "href": "#llegar", "label": "Cómo llegar" }
+      {
+        "href": "#mesa",
+        "label": "La mesa"
+      },
+      {
+        "href": "#almuerzo",
+        "label": "Almuerzo"
+      },
+      {
+        "href": "#feijoada",
+        "label": "Feijoada"
+      },
+      {
+        "href": "#resenas",
+        "label": "Reseñas"
+      },
+      {
+        "href": "#casa",
+        "label": "La casa"
+      },
+      {
+        "href": "#llegar",
+        "label": "Cómo llegar"
+      }
     ]
   },
   "hero": {
     "eyebrow": "Restaurante brasileño · Bellavista, Santiago",
-    "titulo": ["Comida brasileña", "hecha en casa,", "en Pío Nono."],
+    "titulo": [
+      "Comida brasileña",
+      "hecha en casa,",
+      "en Pío Nono."
+    ],
     "destaque": "en casa",
     "manuscrito": "pasa, la mesa está puesta",
     "nota": "en Google",
@@ -46,5 +76,158 @@
     "direccion": "Pío Nono 262, Recoleta, Santiago",
     "horario": "Martes a domingo, 12:00 a 21:00. Lunes cerrado.",
     "credito": "Sitio por Carlos Amaral"
+  },
+  "mesa": {
+    "rotulo": "01 · La mesa",
+    "titulo": "Tres clásicos de la carta.",
+    "intro": "Arroz blanco, farofa, porotos y papas hilo crujientes acompañan estos tres platos de la casa.",
+    "pratos": [
+      {
+        "nome": "Parrilla de la Casa",
+        "desc": "Dos brochetas, una de carne jugosa y otra de longaniza artesanal 100% carne de cerdo, con arroz, farofa, pebre, porotos, pan de ajo y una ensaladita fresca.",
+        "img": "parrilla",
+        "alt": "Parrilla de la Casa: brocheta de carne y de longaniza con arroz, farofa, pebre, porotos y pan de ajo",
+        "pos": "50% 55%"
+      },
+      {
+        "nome": "Parmegiana de pollo",
+        "desc": "Con salsa de tomate natural hecha en casa, mozzarella derretida y parmesano. Viene con ensalada fresca y, a elección, arroz blanco o papas fritas.",
+        "img": "parmegiana-salon",
+        "alt": "Parmegiana de pollo con papas fritas y ensalada en una mesa del salón de La Casa Brasil",
+        "pos": "60% 85%"
+      },
+      {
+        "nome": "Strogonoff",
+        "desc": "De vacuno o de pollo, con arroz blanco y papas hilo crujientes.",
+        "img": "strogonoff",
+        "alt": "Strogonoff con arroz blanco y papas hilo",
+        "pos": "55% 70%"
+      }
+    ],
+    "mencionados": "Lo más mencionado en las reseñas de Google:",
+    "temas": [
+      {
+        "nome": "açaí",
+        "n": 24
+      },
+      {
+        "nome": "coxinhas",
+        "n": 12
+      },
+      {
+        "nome": "arroz",
+        "n": 7
+      },
+      {
+        "nome": "picaña",
+        "n": 5
+      },
+      {
+        "nome": "caipirinhas",
+        "n": 5
+      }
+    ],
+    "mencoes": "menciones"
+  },
+  "almuerzo": {
+    "rotulo": "02 · Almuerzo",
+    "titulo": "Menú ejecutivo de la quincena",
+    "manuscrito": "cambia cada 15 días",
+    "inclui": [
+      "Un plato a elección",
+      "Bebestible: guaraná o jugo de frutilla",
+      "Postre del día"
+    ],
+    "dias": "De martes a viernes",
+    "valido": "Disponible hasta el",
+    "opcao": "Opción",
+    "opcoes": [
+      "Tallarines con ragú de longaniza: salsa de tomate casera y longaniza artesanal desmenuzada, cocinada a fuego lento, con parmesano rallado y hojas frescas de albahaca.",
+      "Truto corto de pollo al horno, doradito y jugoso. Con arroz blanco y ensalada fresca."
+    ],
+    "semPreco": "Plato, bebestible y postre del día, de martes a viernes. Las opciones cambian cada 15 días: míralas en Instagram.",
+    "cta": "Ver las opciones en Instagram"
+  },
+  "feijoada": {
+    "rotulo": "03 · Fin de semana",
+    "titulo": [
+      "Fin de semana",
+      "de feijoada."
+    ],
+    "texto": "Feijoada brasileña con carne seca, longaniza calabresa, costilla de cerdo, tocino y pata de cerdo, preparada con ingredientes de Brasil.",
+    "acompanha": "Viene con",
+    "itens": [
+      "arroz",
+      "farofa",
+      "couve",
+      "panceta",
+      "naranja",
+      "vinagrete picante"
+    ],
+    "aviso": "Cantidad limitada y sin reservas.",
+    "carta": "Esos días hay carta especial: feijoada, parrillas (Clásico Brasileño y Parrilla de la Casa), entradas, postres y bebidas.",
+    "datas": "¿Hay feijoada este fin de semana? Las fechas se avisan en Instagram.",
+    "cta": "Ver fechas en Instagram"
+  },
+  "resenas": {
+    "rotulo": "04 · Reseñas",
+    "titulo": "Lo que dicen quienes ya vinieron",
+    "de": "de 5 en Google",
+    "total": "reseñas",
+    "estrelas": "estrellas",
+    "data": "Datos de Google Maps al 8 de diciembre de 2026.",
+    "citas": [
+      {
+        "texto": "Muy buena atención, da gusto ir a un lugar donde indica que es comida brasileña y te atiendan realmente brasileños, por que sabes que harán la comida o preparación como es en su casa. estuvo todo muy rico y muy bueno, los recomiendo.",
+        "autor": "Sebastián Arenas",
+        "quando": "Local Guide, Google"
+      },
+      {
+        "texto": "Muy buena experiencia! La comida es buena, sobretodo las yucas fritas estaban super sabrosas. Hay açaí para postre, junto a un helado de cupuaçu…",
+        "autor": "Emanoelle Luz",
+        "quando": "Local Guide, Google"
+      },
+      {
+        "texto": "Tal como su nombre lo describe, el lugar desde que llegas hasta que te vas te sientes como en casa. Buena recepción, amabilidad y atención del personal. La comida exquisita, recién hecha. Variedad de platos típicos…",
+        "autor": "Claudia Peralta",
+        "quando": "Google"
+      }
+    ],
+    "anterior": "Reseña anterior",
+    "proxima": "Reseña siguiente",
+    "cta": "Leer las 219 reseñas en Google"
+  },
+  "casa": {
+    "rotulo": "05 · La casa",
+    "titulo": "Como en casa, en Pío Nono",
+    "texto": "Banco de cuero, cuadros en la pared y una bandera de Brasil hecha de plantas. Quienes ya vinieron lo resumen así en Google: «te sientes como en casa».",
+    "acessivel": "Entrada, salón y baños accesibles en silla de ruedas.",
+    "alt": "Salón de La Casa Brasil con banco de cuero y cuadros en la pared",
+    "pos": "50% 12%"
+  },
+  "llegar": {
+    "rotulo": "06 · Cómo llegar",
+    "titulo": "Te esperamos en Pío Nono 262",
+    "bairro": "Bellavista, Recoleta, Santiago",
+    "horarioTitulo": "Horario",
+    "dias": [
+      [
+        "Lunes",
+        "Cerrado"
+      ],
+      [
+        "Martes a domingo",
+        "12:00 a 21:00"
+      ]
+    ],
+    "feriados": "En feriados el horario puede cambiar.",
+    "contatoTitulo": "Contacto",
+    "deliveryTitulo": "Para llevar o a domicilio",
+    "delivery": "Pide para retirar o a domicilio desde la ficha de Google Maps. El menú ejecutivo también está en PedidosYa, con precios ajustados a la app.",
+    "pedir": "Pedir desde Google Maps",
+    "abrirMapa": "Abrir en Google Maps",
+    "carregarMapa": "Mostrar el mapa aquí",
+    "mapaAviso": "El mapa se carga desde Google al tocar el botón.",
+    "mapaTitulo": "Mapa de La Casa Brasil en Pío Nono 262"
   }
 }

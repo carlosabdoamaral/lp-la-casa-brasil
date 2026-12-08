@@ -78,7 +78,7 @@
           </dl>
 
           <div class="hero__ctas" data-revela>
-            <a class="botao botao--primario" href="{{f.mapsUrl}}" rel="noopener" target="_blank">
+            <a class="botao botao--primario" href="{{f.rotaUrl}}" rel="noopener" target="_blank">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
               {{t.ui.comoLlegar}}
             </a>
@@ -104,7 +104,7 @@
         </figure>
       </section>
 
-      <!-- Marco C: seções La mesa, Almuerzo, Feijoada, Reseñas, La casa e Cómo llegar -->
+{{{x.secoes}}}
     </main>
 
     <footer class="rodape">
@@ -114,12 +114,13 @@
         <p>{{t.rodape.horario}}</p>
         <p><a href="{{f.telefoneLink}}">{{f.telefone}}</a> · <a href="{{f.instagram}}" rel="noopener" target="_blank">{{f.instagramUser}}</a></p>
       </address>
+      <nav aria-label="{{t.ui.menuLabel}}"><ul class="rodape__nav">{{{x.rodapeNav}}}</ul></nav>
       <nav class="idiomas" aria-label="{{t.ui.langLabel}}">{{{x.idiomas}}}</nav>
       <p class="rodape__credito">{{t.rodape.credito}} <span aria-hidden="true">💚💛</span></p>
     </footer>
 
     <nav class="barra-movel" aria-label="{{t.ui.contato}}">
-      <a href="{{f.mapsUrl}}" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>{{t.ui.comoLlegar}}</a>
+      <a href="{{f.rotaUrl}}" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>{{t.ui.comoLlegar}}</a>
       <a href="{{f.telefoneLink}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>{{t.ui.llamar}}</a>
     </nav>
 

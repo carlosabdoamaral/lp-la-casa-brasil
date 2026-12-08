@@ -20,10 +20,30 @@
   "avaliacoesData": "2026-12-08",
   "horario": {
     "_dias": "0 = domingo ... 6 = sábado. Segunda (1) fechado.",
-    "dias": [0, 2, 3, 4, 5, 6],
+    "dias": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "abre": "12:00",
     "fecha": "21:00",
     "fuso": "America/Santiago"
   },
-  "siteUrl": "https://carlosabdoamaral.github.io/lp-la-casa-brasil/"
+  "siteUrl": "https://carlosabdoamaral.github.io/lp-la-casa-brasil/",
+  "rotaUrl": "https://www.google.com/maps/dir/?api=1&destination=-33.4313598,-70.6363427",
+  "distribuicao": [
+    203,
+    7,
+    5,
+    0,
+    4
+  ],
+  "executivo": {
+    "_fonte": "IG DgYZ9R8lQrg (30/11/2026). Atualizar a cada 15 dias. Depois de validoAte a seção mostra a versão sem preço.",
+    "preco": "$9.990",
+    "validoAte": "2026-12-15"
+  }
 }

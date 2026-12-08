@@ -1,6 +1,7 @@
 // Gerador estático: um modelo HTML + um JSON por idioma -> dist/ (es em /, pt em /pt/).
 // Sem dependências. Uso: npm run build
 import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
+import { secoes, esc } from './secoes.mjs';
 
 const IDIOMAS = [
   { codigo: 'es', pasta: '', base: './' },
@@ -17,8 +18,6 @@ for (const arq of await readdir('src/svg')) {
   svgs[arq.replace('.svg', '')] = (await readFile(`src/svg/${arq}`, 'utf8')).trim();
 }
 
-const esc = (s) =>
-  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const pegar = (obj, caminho) => caminho.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
 
 function jsonLd(t, url) {
@@ -81,6 +80,8 @@ function fragmentos(t, idioma) {
     h1: t.hero.titulo
       .map((l, i) => `<span class="linha" style="--i:${i}"><span>${destaca(l)}</span></span>`)
       .join(''),
+    secoes: secoes(t, { base: idioma.base, f: fatos, svg: svgs }),
+    rodapeNav: t.ui.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join(''),
     dados: JSON.stringify({ ui: t.ui, horario: fatos.horario }).replace(/</g, '\\u003c'),
   };
 }

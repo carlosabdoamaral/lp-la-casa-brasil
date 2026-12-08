@@ -28,3 +28,29 @@ Validado no navegador (prévia local):
 Pendente para os próximos marcos:
 - Seções 2 a 7 (Marco C). Os links do menu apontam para elas e ainda não têm destino.
 - Animações das seções e verificação com `prefers-reduced-motion` no navegador (Marco D).
+
+## Marco C: seções com conteúdo real (2026-12-08)
+
+Entregue:
+- Conteúdo das legendas do Instagram e da ficha do Google conferido post a post (fontes em `briefing/fontes.md`, fora do repositório).
+- Revisão do texto por um subagente copywriter. Itens duvidosos foram retirados ou ficaram como pergunta ao dono.
+- 01 La mesa: três pratos (Parrilla de la Casa, Parmegiana, Strogonoff) em composição escalonada, o primeiro na forma de casa. Faixa com os temas mais citados nas avaliações.
+- 02 Almuerzo: menú ejecutivo da quinzena com as duas opções, o que inclui, dias e validade. Selo de preço $9.990 que some sozinho depois de 15/12/2026.
+- 03 Feijoada: única seção escura, com acompanhamentos, aviso de quantidade limitada e link para as datas no Instagram.
+- 04 Reseñas: nota 4,8, distribuição das 219 avaliações em barras, três citações literais em carrossel manual.
+- 05 La casa: foto do salão na forma de casa e acessibilidade.
+- 06 Cómo llegar: horário em tabela, contato, retirada e delivery (Google Maps e PedidosYa), mapa sob demanda.
+- Rodapé com navegação. Todos os links do menu têm destino.
+- Tradução completa para português.
+
+Validado no navegador (prévia local):
+- 1440×900 (es), 1024×768 (es), 768×1024 (es) e 375×812 (pt). Sem rolagem horizontal.
+- Carrossel: seta avança e atualiza "2 / 3". Mapa: botão troca a capa pelo iframe do Google com título acessível.
+- Validade do preço: antes da data a versão com preço aparece.
+- Console sem erros.
+- Corrigido: no celular o selo de preço cobria o título. Agora fica no fluxo, acima das opções.
+
+Pendente:
+- Contadores, barras e entradas das seções com animação, e verificação com `prefers-reduced-motion` (Marco D).
+- Link direto do PedidosYa (a página pede CAPTCHA, não foi contornada). Hoje o botão de pedido aponta para a ficha do Maps.
+- Perguntas ao dono: feijoada é todo fim de semana? A bandeira de plantas continua no salão? WhatsApp?
