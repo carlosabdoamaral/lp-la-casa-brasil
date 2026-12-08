@@ -40,7 +40,7 @@ A pesquisa e o planejamento foram feitos nesta sessão, sem subagentes, porque o
 | Eu (tech lead) | Marcos B a G | Base do projeto, tokens, hero, integração, revisão e deploy | — |
 | `copywriter` | Marco B | `content/es.json` só com fatos do brief e do doc 01, nas regras de `copy-conversao` | Sim, com o B |
 | `dev-frontend` | Marco C | Seções 2 a 8 sobre a base e os tokens que eu entregar no B | Não. Depende do B |
-| `localizador` | Marco E | `pt.json` (e `en.json`, se aprovado) a partir do espanhol aprovado | Sim, com o D |
+| `localizador` | Marco E | `pt.json` a partir do espanhol aprovado | Sim, com o D |
 | `seo-geo` | Marco F | Metas, hreflang, JSON-LD Restaurant, sitemap, robots com `noindex` de demonstração | Sim, com o E |
 | `verificador-fatos` | Antes do G | Cada frase visível nos 3 idiomas conferida contra `briefing/` | Não. É portão |
 | `auditor-acessibilidade` + `auditor-performance` | Antes do G | Relatório WCAG 2.2 AA e Lighthouse mobile, rodados fora do repositório. Instrução expressa: não instalar Playwright, axe nem outra ferramenta de teste no projeto | Sim, entre si |

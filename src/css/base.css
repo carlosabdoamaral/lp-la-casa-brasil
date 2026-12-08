@@ -1,0 +1,207 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: clip; /* folhas e telhado vazam de propósito; a página não pode alargar no celular */
+  -webkit-text-size-adjust: 100%;
+  font-size: 106.25%; /* 17px */
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+@media (min-width: 1024px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+}
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: var(--t-corpo);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Grão de papel, como nas artes do restaurante */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure,
+ol,
+ul {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+address {
+  font-style: normal;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--oliva);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pular {
+  position: absolute;
+  left: var(--e-4);
+  top: -60px;
+  z-index: 200;
+  padding: var(--e-3) var(--e-4);
+  background: var(--oliva-escuro);
+  color: var(--creme);
+  border-radius: var(--raio);
+}
+.pular:focus {
+  top: var(--e-4);
+}
+
+/* Tipos utilitários */
+.rotulo {
+  font-family: var(--f-texto);
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oliva);
+}
+.manuscrito {
+  font-family: var(--f-mao);
+  font-weight: 600;
+  color: var(--dende-escuro);
+  line-height: 1.1;
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 52px;
+  padding: 0 var(--e-5);
+  border-radius: var(--raio-pilula);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    background-color var(--rapido) ease,
+    color var(--rapido) ease,
+    transform var(--rapido) ease;
+}
+.botao svg {
+  transition: transform var(--rapido) ease;
+}
+.botao:hover svg {
+  transform: translateX(2px);
+}
+.botao:active {
+  transform: scale(0.98);
+}
+.botao--primario {
+  background: var(--oliva);
+  color: var(--creme);
+}
+.botao--primario:hover {
+  background: var(--oliva-escuro);
+}
+.botao--secundario {
+  color: var(--oliva-escuro);
+  box-shadow: inset 0 0 0 1.5px var(--oliva);
+}
+.botao--secundario:hover {
+  background: var(--papel);
+}
+
+/* Desenho de traços (telhado, folhas) */
+.traco {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js [data-desenha] .traco,
+.js .hero .traco {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lento) var(--curva-desenho);
+}
+.js .pronto [data-desenha] .traco,
+.js .pronto.hero .traco,
+.js .pronto .hero .traco {
+  stroke-dashoffset: 0;
+}
+
+/* Revelação no scroll */
+.js [data-revela] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--medio) var(--curva-saida),
+    transform var(--medio) var(--curva-saida);
+  transition-delay: var(--atraso, 0ms);
+}
+.js [data-revela].visivel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-revela] {
+    opacity: 1;
+    transform: none;
+  }
+  .traco {
+    stroke-dashoffset: 0 !important;
+  }
+}

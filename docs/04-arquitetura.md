@@ -5,7 +5,7 @@
 | Critério | Vue (vite-ssg) | HTML/CSS/JS + gerador | Peso |
 |---|---|---|---|
 | Complexidade da página | Uma página, sem estado compartilhado, sem formulário | Atende sem framework | Alto |
-| Idiomas (es, pt, en opcional) | i18n por componentes | Um modelo HTML e um JSON de conteúdo por idioma, gerando `/`, `/pt/` e `/en/` | Alto |
+| Idiomas (es e pt, aprovado) | i18n por componentes | Um modelo HTML e um JSON de conteúdo por idioma, gerando `/` e `/pt/` | Alto |
 | Performance | ~60 KB de runtime para hidratar conteúdo estático | 0 KB de framework. O JS da página fica abaixo de 8 KB | Alto |
 | SEO | Pré-renderiza bem | HTML final pronto, hreflang e JSON-LD por idioma | Igual |
 | Manutenção (trocar o executivo a cada 15 dias) | Editar conteúdo em TS | Editar um JSON e dar push | Alto |
@@ -21,10 +21,10 @@ O projeto anterior (`lp-trapiche-das-ostras`) usava Vue, Vitest, Playwright e Li
 | Camada | Escolha |
 |---|---|
 | Marcação | HTML semântico, um modelo `src/template.html` com marcadores `{{chave}}` |
-| Conteúdo | `content/es.json`, `content/pt.json`, `content/en.json` (mesmo schema). Fatos comuns (endereço, telefone, horário, nota) ficam em `content/fatos.json`, uma só vez |
+| Conteúdo | `content/es.json` e `content/pt.json` (mesmo schema). Fatos comuns (endereço, telefone, horário, nota) ficam em `content/fatos.json`, uma só vez |
 | Estilo | CSS puro com custom properties (`src/css/tokens.css`, `base.css`, `secoes.css`), sem pré-processador |
 | Comportamento | JS puro em módulo (`src/js/main.js`): menu, selo aberto agora, reveal por IntersectionObserver, contador, parallax leve. Sem bibliotecas |
-| Gerador | `scripts/build.mjs` (Node 20, sem dependências): lê o modelo e os JSONs, escreve `dist/index.html`, `dist/pt/index.html` e `dist/en/index.html`, copia assets e gera `sitemap.xml` |
+| Gerador | `scripts/build.mjs` (Node 20, sem dependências): lê o modelo e os JSONs, escreve `dist/index.html` e `dist/pt/index.html`, copia assets e gera `sitemap.xml` e `robots.txt` |
 | Imagens | `scripts/imagens.mjs` com `sharp` (única dependência de desenvolvimento), rodado localmente: gera AVIF e WebP em 480, 800, 1200 e 1800 px em `public/img/`, que é versionada. O CI não processa imagens |
 | Fontes | Fraunces, Figtree e Caveat em WOFF2, com subconjunto latino, servidas do próprio site com `font-display: swap` |
 | Mapa | Link para o Google Maps e imagem estática do mapa. Sem iframe pesado na carga inicial (o iframe entra só se o visitante clicar) |
@@ -36,7 +36,7 @@ O projeto anterior (`lp-trapiche-das-ostras`) usava Vue, Vitest, Playwright e Li
 lp-la-casa-brasil/
 ├─ briefing/            fatos com fonte, suposições, perguntas (não vai ao site)
 ├─ docs/                documentação 01 a 10
-├─ content/             fatos.json, es.json, pt.json, en.json
+├─ content/             fatos.json, es.json, pt.json
 ├─ src/
 │  ├─ template.html
 │  ├─ css/              tokens.css, base.css, secoes.css
@@ -53,7 +53,7 @@ lp-la-casa-brasil/
 
 ## 4. SEO e metadados
 
-- `<title>` e `meta description` por idioma; `link rel="alternate" hreflang` para es-CL, pt-BR, en e x-default.
+- `<title>` e `meta description` por idioma; `link rel="alternate" hreflang` para es, pt e x-default.
 - JSON-LD `Restaurant` com nome, endereço, geo, telefone, horário (`openingHoursSpecification`), `servesCuisine: "Brazilian"` e `sameAs` (Instagram). Sem `aggregateRating`: o Google não exibe nota de avaliação autodeclarada na página do próprio negócio, e a nota vem do Maps. O 4,8 e o 219 aparecem como texto visível, com data.
 - Open Graph e Twitter Card com imagem 1200×630 feita a partir da foto real.
 - **Demonstração com `noindex`** até o dono aprovar, como no projeto Brazilian Bio Care. O `noindex` sai na publicação definitiva.

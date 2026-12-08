@@ -1,0 +1,29 @@
+{
+  "_fonte": "Cada valor tem origem em briefing/fontes.md (Google Maps e Instagram, consultados em 2026-12-08).",
+  "nome": "La Casa Brasil",
+  "endereco": "Pío Nono 262",
+  "comuna": "Recoleta",
+  "cidade": "Santiago",
+  "regiao": "Región Metropolitana",
+  "cep": "8420000",
+  "pais": "CL",
+  "lat": -33.4313598,
+  "lng": -70.6363427,
+  "telefone": "+56 9 5826 4404",
+  "telefoneLink": "tel:+56958264404",
+  "instagram": "https://www.instagram.com/lacasabrasilcl/",
+  "instagramUser": "@lacasabrasilcl",
+  "mapsUrl": "https://maps.google.com/?cid=14631360860757812582",
+  "nota": "4,8",
+  "notaNum": 4.8,
+  "avaliacoes": 219,
+  "avaliacoesData": "2026-12-08",
+  "horario": {
+    "_dias": "0 = domingo ... 6 = sábado. Segunda (1) fechado.",
+    "dias": [0, 2, 3, 4, 5, 6],
+    "abre": "12:00",
+    "fecha": "21:00",
+    "fuso": "America/Santiago"
+  },
+  "siteUrl": "https://carlosabdoamaral.github.io/lp-la-casa-brasil/"
+}

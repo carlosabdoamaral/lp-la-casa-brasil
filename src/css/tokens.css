@@ -1,0 +1,77 @@
+/* Tokens de design. Origem e contraste de cada cor: docs/02-identidade-visual.md */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces-latin-full-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('../fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('../fonts/caveat-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Cor */
+  --creme: #f8f4eb;
+  --papel: #efe8d8;
+  --oliva: #535a49;
+  --oliva-escuro: #2f3428;
+  --tinta: #1f221b;
+  --dende: #c9822b;
+  --dende-escuro: #9a5a14;
+  --guarana: #b8322a;
+  --folha: #7c8a5c;
+  --linha: rgb(83 90 73 / 0.22);
+
+  /* Tipografia */
+  --f-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --f-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mao: 'Caveat', 'Segoe Print', cursive;
+
+  --t-legenda: 0.8rem;
+  --t-corpo: 1rem;
+  --t-lead: 1.25rem;
+  --t-h3: 1.56rem;
+  --t-h2: clamp(2.2rem, 5vw, 3.8rem);
+  --t-display: 7rem;
+
+  /* Espaço (escala de 4px) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+  --e-9: 96px;
+  --e-10: 144px;
+  --margem: clamp(20px, 5vw, 72px);
+  --largura: 1320px;
+
+  /* Forma */
+  --raio: 4px;
+  --raio-pilula: 999px;
+  --sombra: 0 18px 40px -24px rgb(31 34 27 / 0.45);
+
+  /* Movimento */
+  --curva-desenho: cubic-bezier(0.65, 0, 0.35, 1);
+  --curva-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 200ms;
+  --medio: 700ms;
+  --lento: 1200ms;
+
+  /* Forma de casa (telhado do logo) usada como máscara das fotos */
+  --casa: polygon(50% 0%, 100% 25.2%, 100% 100%, 0% 100%, 0% 25.2%); /* mesma inclinação do telhado do logo */
+}

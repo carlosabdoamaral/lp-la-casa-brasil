@@ -1,0 +1,50 @@
+{
+  "lang": "es-CL",
+  "ogLocale": "es_CL",
+  "meta": {
+    "title": "La Casa Brasil · Restaurante brasileño en Pío Nono, Bellavista",
+    "description": "Comida brasileña hecha en casa en Pío Nono 262, Bellavista (Recoleta, Santiago). Martes a domingo de 12:00 a 21:00. 4,8 en Google con 219 reseñas."
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "menuOpen": "Menú",
+    "menuClose": "Cerrar",
+    "menuLabel": "Menú principal",
+    "langLabel": "Idioma",
+    "abierto": "Abierto ahora",
+    "hasta": "hasta las",
+    "cerrado": "Cerrado",
+    "abre": "abre",
+    "hoy": "hoy",
+    "manana": "mañana",
+    "diasSemana": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    "llamar": "Llamar",
+    "contato": "Contacto rápido",
+    "comoLlegar": "Cómo llegar",
+    "instagram": "Instagram",
+    "nav": [
+      { "href": "#mesa", "label": "La mesa" },
+      { "href": "#almuerzo", "label": "Almuerzo" },
+      { "href": "#feijoada", "label": "Feijoada" },
+      { "href": "#resenas", "label": "Reseñas" },
+      { "href": "#casa", "label": "La casa" },
+      { "href": "#llegar", "label": "Cómo llegar" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Restaurante brasileño · Bellavista, Santiago",
+    "titulo": ["Comida brasileña", "hecha en casa,", "en Pío Nono."],
+    "destaque": "en casa",
+    "manuscrito": "pasa, la mesa está puesta",
+    "nota": "en Google",
+    "resenas": "reseñas",
+    "horario": "Martes a domingo",
+    "fotoAlt": "Strogonoff con arroz blanco y papas hilo sobre una mesa de madera en La Casa Brasil",
+    "sello": "La Casa Brasil · Pío Nono 262 · Recoleta · Santiago · "
+  },
+  "rodape": {
+    "direccion": "Pío Nono 262, Recoleta, Santiago",
+    "horario": "Martes a domingo, 12:00 a 21:00. Lunes cerrado.",
+    "credito": "Sitio por Carlos Amaral"
+  }
+}

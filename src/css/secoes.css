@@ -1,0 +1,573 @@
+/* ───────────── Cabeçalho ───────────── */
+.topo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  height: 76px;
+  padding: 0 var(--margem);
+  color: var(--oliva);
+  transition:
+    transform 400ms var(--curva-saida),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.topo--fundo {
+  background: rgb(248 244 235 / 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--linha);
+}
+.topo--oculto {
+  transform: translateY(-100%);
+}
+.topo__logo {
+  display: block;
+  width: clamp(104px, 11vw, 136px);
+  color: var(--oliva);
+}
+.topo__acoes {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--e-3), 2vw, var(--e-6));
+}
+.selo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: 6px 14px 6px 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--papel);
+  color: var(--oliva-escuro);
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.selo-status__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oliva);
+  opacity: 0.5;
+}
+.selo-status[data-aberto='true'] .selo-status__ponto {
+  background: var(--guarana);
+  opacity: 1;
+  animation: pulso 2.4s ease-out infinite;
+}
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgb(184 50 42 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(184 50 42 / 0);
+  }
+}
+.idiomas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.idiomas a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+  text-decoration: none;
+  opacity: 0.6;
+}
+.idiomas a[aria-current='page'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.idiomas a:hover {
+  opacity: 1;
+}
+.botao-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 44px;
+  padding: 0 var(--e-2) 0 var(--e-4);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--oliva);
+  color: var(--creme);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.botao-menu__icone {
+  display: grid;
+  gap: 5px;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+}
+.botao-menu__icone i {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--rapido) ease;
+}
+.botao-menu:hover .botao-menu__icone i:last-child {
+  transform: translateX(-4px);
+}
+@media (max-width: 640px) {
+  .topo__acoes > .idiomas,
+  .selo-status__detalhe {
+    display: none;
+  }
+  .botao-menu__texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .botao-menu {
+    padding: 0 6px;
+  }
+}
+
+/* ───────────── Menu em tela cheia ───────────── */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--e-5) var(--margem) var(--e-6);
+  background: var(--oliva-escuro);
+  color: var(--creme);
+  overflow-y: auto;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 600ms var(--curva-desenho);
+}
+.menu[hidden] {
+  display: none;
+}
+.menu.aberto {
+  clip-path: inset(0 0 0 0);
+}
+.menu__telhado {
+  width: min(280px, 60vw);
+  color: var(--dende);
+}
+.menu__fechar {
+  position: absolute;
+  top: 16px;
+  right: var(--margem);
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: rgb(248 244 235 / 0.1);
+  font-weight: 600;
+}
+.menu__lista {
+  align-self: center;
+  display: grid;
+  gap: clamp(2px, 1vh, 10px);
+  padding: var(--e-6) 0;
+  counter-reset: item;
+}
+.menu__lista li {
+  overflow: hidden;
+}
+.menu__lista a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-4);
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 7vw, 4.6rem);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  line-height: 1.12;
+  text-decoration: none;
+  transform: translateY(105%);
+  transition:
+    transform 700ms var(--curva-saida),
+    color var(--rapido) ease;
+  transition-delay: calc(180ms + var(--i) * 55ms);
+}
+.menu__lista a::before {
+  counter-increment: item;
+  content: '0' counter(item);
+  font-family: var(--f-texto);
+  font-size: var(--t-legenda);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--dende);
+}
+.menu.aberto .menu__lista a {
+  transform: none;
+}
+.menu__lista a:hover {
+  color: var(--dende);
+}
+.menu__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-6);
+  padding-top: var(--e-5);
+  border-top: 1px solid rgb(248 244 235 / 0.18);
+  font-weight: 600;
+}
+.menu__rodape > a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.menu :focus-visible {
+  outline-color: var(--dende);
+}
+
+/* ───────────── Hero ───────────── */
+.hero {
+  position: relative;
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--e-5);
+  align-items: center;
+  max-width: var(--largura);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(76px + var(--e-7)) var(--margem) var(--e-9);
+}
+.hero__texto {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / span 7;
+  container-type: inline-size;
+}
+.hero__eyebrow {
+  margin-bottom: var(--e-5);
+}
+.hero__titulo {
+  font-family: var(--f-display);
+  /* A linha mais larga mede ~7,1em: o título sempre cabe em 3 linhas */
+  font-size: min(13.6cqi, var(--t-display));
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--oliva-escuro);
+}
+.hero__titulo .linha {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.hero__titulo .linha > span {
+  display: block;
+}
+.hero__titulo em {
+  font-style: normal;
+  color: var(--dende-escuro);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+}
+.hero__titulo .linha:nth-child(2) {
+  padding-left: 0.6em;
+}
+.js .hero__titulo .linha > span {
+  transform: translateY(108%);
+  transition: transform 900ms var(--curva-saida);
+  transition-delay: calc(250ms + var(--i) * 90ms);
+}
+.js .pronto .hero__titulo .linha > span {
+  transform: none;
+}
+.hero__manuscrito {
+  margin: var(--e-4) 0 0 0.6em;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  transform: rotate(-3deg);
+  transform-origin: left;
+  --atraso: 700ms;
+}
+.js .hero__manuscrito.visivel {
+  transform: rotate(-3deg);
+}
+.hero__fatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-5);
+  margin-top: var(--e-6);
+  font-size: 0.95rem;
+  color: var(--oliva-escuro);
+  --atraso: 850ms;
+}
+.hero__fatos dd + dd,
+.hero__fatos > div + div {
+  padding-left: var(--e-5);
+  border-left: 1px solid var(--linha);
+}
+.hero__fatos a {
+  text-decoration: none;
+}
+.hero__fatos a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero__fatos strong {
+  color: var(--dende-escuro);
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin-top: var(--e-6);
+  --atraso: 950ms;
+}
+
+.hero__foto {
+  position: relative;
+  grid-column: 8 / span 5;
+  z-index: 1;
+}
+.casa {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  clip-path: var(--casa);
+  background: var(--papel);
+}
+.casa img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 45% 60%;
+}
+.js .hero .casa {
+  clip-path: polygon(50% 100%, 100% 100%, 100% 100%, 0% 100%, 0% 100%);
+  transition: clip-path 1300ms var(--curva-desenho) 150ms;
+}
+.js .pronto .hero .casa,
+.js .pronto.hero .casa {
+  clip-path: var(--casa);
+}
+.hero__telhado {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  top: -9%;
+  color: var(--oliva);
+  z-index: 2;
+  pointer-events: none;
+}
+.hero__telhado .traco {
+  transition-delay: 900ms !important;
+}
+.selo-giro {
+  position: absolute;
+  left: -64px;
+  bottom: 9%;
+  z-index: 3;
+  width: 136px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--oliva);
+  box-shadow: var(--sombra);
+}
+.selo-giro > svg {
+  width: 100%;
+  height: 100%;
+  animation: giro 28s linear infinite;
+}
+.selo-giro text {
+  font-family: var(--f-texto);
+  font-size: 13.2px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+.selo-giro__miolo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.selo-giro__miolo svg {
+  width: 46%;
+}
+.selo-giro__miolo .traco {
+  stroke-width: 6;
+}
+@keyframes giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__folha {
+  position: absolute;
+  z-index: 0;
+  width: clamp(140px, 17vw, 240px);
+  color: var(--folha);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero__folha--a {
+  top: 14%;
+  right: 1%;
+  transform: rotate(28deg);
+}
+.hero__folha--b {
+  bottom: 2%;
+  left: 37%;
+  width: clamp(110px, 12vw, 180px);
+  transform: rotate(-120deg);
+}
+.hero__folha .traco {
+  transition-duration: 2200ms !important;
+  transition-delay: 400ms !important;
+}
+
+/* Hero no tablet e no celular: a foto vem primeiro, o título sobe sobre a borda dela */
+@media (max-width: 1023px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding-top: calc(76px + var(--e-5));
+    padding-bottom: var(--e-8);
+  }
+  .hero__foto {
+    order: -1;
+    /* limitar pela largura mantém a inclinação do telhado igual à do contorno */
+    width: min(100%, 560px, 48svh);
+    margin: var(--e-7) auto 0;
+  }
+  .casa {
+    aspect-ratio: 1 / 1.05;
+  }
+  .hero__titulo {
+    font-size: min(12cqi, var(--t-display));
+  }
+  .hero__texto {
+    margin-top: var(--e-6);
+  }
+  .hero__telhado {
+    left: -4%;
+    right: -4%;
+    top: -7%;
+  }
+  .selo-giro {
+    left: auto;
+    right: -6px;
+    bottom: auto;
+    top: 30%;
+    width: 104px;
+  }
+  .selo-giro text {
+    font-size: 14px;
+  }
+  .hero__folha--a {
+    top: 52%;
+    right: -40px;
+  }
+  .hero__folha--b {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .hero__titulo .linha:nth-child(2) {
+    padding-left: 0;
+  }
+  .hero__manuscrito {
+    margin-left: 0;
+  }
+  .hero__fatos > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .hero__ctas .botao {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* ───────────── Barra fixa de ação no celular ───────────── */
+.barra-movel {
+  display: none;
+}
+@media (max-width: 767px) {
+  .barra-movel {
+    position: fixed;
+    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--raio-pilula);
+    background: var(--oliva-escuro);
+    box-shadow: var(--sombra);
+    transform: translateY(150%);
+    transition: transform 500ms var(--curva-saida);
+  }
+  .barra-movel.visivel {
+    transform: none;
+  }
+  .barra-movel a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    min-height: 48px;
+    border-radius: var(--raio-pilula);
+    color: var(--creme);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .barra-movel a:first-child {
+    background: var(--creme);
+    color: var(--oliva-escuro);
+  }
+  .rodape {
+    padding-bottom: calc(var(--e-9) + 40px);
+  }
+}
+
+/* ───────────── Rodapé ───────────── */
+.rodape {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--e-6);
+  align-items: end;
+  padding: var(--e-9) var(--margem) var(--e-6);
+  background: var(--oliva-escuro);
+  color: var(--creme);
+}
+.rodape__logo {
+  width: min(260px, 70vw);
+}
+.rodape address p + p {
+  margin-top: var(--e-1);
+}
+.rodape a {
+  text-underline-offset: 4px;
+}
+.rodape :focus-visible {
+  outline-color: var(--dende);
+}
+.rodape__credito {
+  font-size: var(--t-legenda);
+  opacity: 0.8;
+}

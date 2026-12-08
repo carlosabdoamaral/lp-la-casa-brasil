@@ -1,0 +1,50 @@
+{
+  "lang": "pt-BR",
+  "ogLocale": "pt_BR",
+  "meta": {
+    "title": "La Casa Brasil · Restaurante brasileiro na Pío Nono, Bellavista",
+    "description": "Comida brasileira feita em casa na Pío Nono 262, Bellavista (Recoleta, Santiago). De terça a domingo, das 12h às 21h. Nota 4,8 no Google com 219 avaliações."
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "menuOpen": "Menu",
+    "menuClose": "Fechar",
+    "menuLabel": "Menu principal",
+    "langLabel": "Idioma",
+    "abierto": "Aberto agora",
+    "hasta": "até as",
+    "cerrado": "Fechado",
+    "abre": "abre",
+    "hoy": "hoje",
+    "manana": "amanhã",
+    "diasSemana": ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"],
+    "llamar": "Ligar",
+    "contato": "Contato rápido",
+    "comoLlegar": "Como chegar",
+    "instagram": "Instagram",
+    "nav": [
+      { "href": "#mesa", "label": "A mesa" },
+      { "href": "#almuerzo", "label": "Almoço" },
+      { "href": "#feijoada", "label": "Feijoada" },
+      { "href": "#resenas", "label": "Avaliações" },
+      { "href": "#casa", "label": "A casa" },
+      { "href": "#llegar", "label": "Como chegar" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Restaurante brasileiro · Bellavista, Santiago",
+    "titulo": ["Comida brasileira", "feita em casa,", "na Pío Nono."],
+    "destaque": "em casa",
+    "manuscrito": "entra, a mesa está posta",
+    "nota": "no Google",
+    "resenas": "avaliações",
+    "horario": "Terça a domingo",
+    "fotoAlt": "Strogonoff com arroz branco e batata palha numa mesa de madeira da La Casa Brasil",
+    "sello": "La Casa Brasil · Pío Nono 262 · Recoleta · Santiago · "
+  },
+  "rodape": {
+    "direccion": "Pío Nono 262, Recoleta, Santiago",
+    "horario": "De terça a domingo, das 12h às 21h. Fechado às segundas.",
+    "credito": "Site por Carlos Amaral"
+  }
+}

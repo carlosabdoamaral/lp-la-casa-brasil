@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="{{t.lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{t.meta.title}}</title>
+    <meta name="description" content="{{t.meta.description}}">
+    {{{x.robots}}}
+    <link rel="canonical" href="{{x.url}}">
+    {{{x.hreflang}}}
+    <meta name="theme-color" content="#535A49">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:site_name" content="La Casa Brasil">
+    <meta property="og:title" content="{{t.meta.title}}">
+    <meta property="og:description" content="{{t.meta.description}}">
+    <meta property="og:url" content="{{x.url}}">
+    <meta property="og:image" content="{{f.siteUrl}}og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="{{t.ogLocale}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="{{base}}fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{base}}fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" type="image/avif" imagesrcset="{{base}}img/strogonoff-480.avif 480w, {{base}}img/strogonoff-800.avif 800w, {{base}}img/strogonoff-1200.avif 1200w, {{base}}img/strogonoff-1800.avif 1800w" imagesizes="(min-width: 1024px) 42vw, 100vw" fetchpriority="high">
+    <link rel="stylesheet" href="{{base}}css/tokens.css">
+    <link rel="stylesheet" href="{{base}}css/base.css">
+    <link rel="stylesheet" href="{{base}}css/secoes.css">
+    <script type="application/ld+json">{{{x.jsonld}}}</script>
+    <script>document.documentElement.classList.add('js')</script>
+    <script type="module" src="{{base}}js/main.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{{t.ui.skip}}</a>
+
+    <header class="topo" data-topo>
+      <a class="topo__logo" href="#inicio" aria-label="La Casa Brasil">{{{svg.logo}}}</a>
+      <div class="topo__acoes">
+        <p class="selo-status" data-status aria-live="polite"><span class="selo-status__ponto" aria-hidden="true"></span><span data-status-texto>{{t.hero.horario}}, {{f.horario.abre}} a {{f.horario.fecha}}</span></p>
+        <nav class="idiomas" aria-label="{{t.ui.langLabel}}">{{{x.idiomas}}}</nav>
+        <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu" data-abre-menu>
+          <span class="botao-menu__texto">{{t.ui.menuOpen}}</span>
+          <span class="botao-menu__icone" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="{{t.ui.menuLabel}}" hidden data-menu>
+      <div class="menu__telhado">{{{svg.telhado}}}</div>
+      <button class="menu__fechar" type="button" data-fecha-menu>{{t.ui.menuClose}}<span aria-hidden="true"> ×</span></button>
+      <nav aria-label="{{t.ui.menuLabel}}"><ol class="menu__lista">{{{x.nav}}}</ol></nav>
+      <div class="menu__rodape">
+        <a href="{{f.telefoneLink}}">{{f.telefone}}</a>
+        <a href="{{f.instagram}}" rel="noopener" target="_blank">{{f.instagramUser}}</a>
+        <nav class="idiomas" aria-label="{{t.ui.langLabel}}">{{{x.idiomas}}}</nav>
+      </div>
+    </div>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="hero__folha hero__folha--a" data-parallax="0.12">{{{svg.folha}}}</div>
+        <div class="hero__folha hero__folha--b" data-parallax="-0.08">{{{svg.folha}}}</div>
+
+        <div class="hero__texto">
+          <p class="rotulo hero__eyebrow" data-revela>{{t.hero.eyebrow}}</p>
+          <h1 class="hero__titulo" id="hero-titulo">{{{x.h1}}}</h1>
+          <p class="manuscrito hero__manuscrito" data-revela>{{t.hero.manuscrito}}</p>
+
+          <dl class="hero__fatos" data-revela>
+            <div>
+              <dt class="sr"><span>Google</span></dt>
+              <dd><a href="{{f.mapsUrl}}" rel="noopener" target="_blank"><strong>★ {{f.nota}}</strong> · {{f.avaliacoes}} {{t.hero.resenas}} {{t.hero.nota}}</a></dd>
+            </div>
+            <div>
+              <dt class="sr"><span>{{t.hero.horario}}</span></dt>
+              <dd>{{t.hero.horario}} · {{f.horario.abre}} a {{f.horario.fecha}}</dd>
+            </div>
+          </dl>
+
+          <div class="hero__ctas" data-revela>
+            <a class="botao botao--primario" href="{{f.mapsUrl}}" rel="noopener" target="_blank">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+              {{t.ui.comoLlegar}}
+            </a>
+            <a class="botao botao--secundario" href="{{f.telefoneLink}}">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
+              {{t.ui.llamar}} · {{f.telefone}}
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero__foto">
+          <div class="hero__telhado">{{{svg.telhado}}}</div>
+          <div class="casa" data-parallax="0.05">
+            <picture>
+              <source type="image/avif" srcset="{{base}}img/strogonoff-480.avif 480w, {{base}}img/strogonoff-800.avif 800w, {{base}}img/strogonoff-1200.avif 1200w, {{base}}img/strogonoff-1800.avif 1800w" sizes="(min-width: 1024px) 42vw, 100vw">
+              <img src="{{base}}img/strogonoff-1200.webp" srcset="{{base}}img/strogonoff-480.webp 480w, {{base}}img/strogonoff-800.webp 800w, {{base}}img/strogonoff-1200.webp 1200w, {{base}}img/strogonoff-1800.webp 1800w" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1600" alt="{{t.hero.fotoAlt}}" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <div class="selo-giro" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="circulo" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><text><textPath href="#circulo" textLength="486" lengthAdjust="spacing">{{t.hero.sello}}</textPath></text></svg>
+            <span class="selo-giro__miolo">{{{svg.telhado}}}</span>
+          </div>
+        </figure>
+      </section>
+
+      <!-- Marco C: seções La mesa, Almuerzo, Feijoada, Reseñas, La casa e Cómo llegar -->
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__logo">{{{svg.logo}}}</div>
+      <address>
+        <p>{{t.rodape.direccion}}</p>
+        <p>{{t.rodape.horario}}</p>
+        <p><a href="{{f.telefoneLink}}">{{f.telefone}}</a> · <a href="{{f.instagram}}" rel="noopener" target="_blank">{{f.instagramUser}}</a></p>
+      </address>
+      <nav class="idiomas" aria-label="{{t.ui.langLabel}}">{{{x.idiomas}}}</nav>
+      <p class="rodape__credito">{{t.rodape.credito}} <span aria-hidden="true">💚💛</span></p>
+    </footer>
+
+    <nav class="barra-movel" aria-label="{{t.ui.contato}}">
+      <a href="{{f.mapsUrl}}" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>{{t.ui.comoLlegar}}</a>
+      <a href="{{f.telefoneLink}}"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>{{t.ui.llamar}}</a>
+    </nav>
+
+    <script type="application/json" id="dados">{{{x.dados}}}</script>
+  </body>
+</html>

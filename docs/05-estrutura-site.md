@@ -1,6 +1,6 @@
 # 05. Estrutura do site
 
-Uma página por idioma: `/` (espanhol, principal), `/pt/` (português) e `/en/` (inglês, opcional, decisão pendente). A narrativa é uma visita à casa. Cada seção traz um motivo novo para continuar rolando e não repete o padrão de cartões.
+Uma página por idioma: `/` (espanhol, principal) e `/pt/` (português). Sem inglês, por decisão de 2026-12-08. A narrativa é uma visita à casa. Cada seção traz um motivo novo para continuar rolando e não repete o padrão de cartões.
 
 Legenda: **[F]** fato com fonte · **[P]** depende de resposta do dono (pergunta Pn) · **[S]** suposição, não aparece como fato.
 
