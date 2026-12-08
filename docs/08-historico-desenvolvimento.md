@@ -124,3 +124,9 @@ SEO:
 Validado no navegador: 320 px sem rolagem horizontal, menu com fundo inerte, carrossel anunciando "2 de 3", foco no iframe do mapa, selo "Feriado · horário sujeito a mudanças" hoje (08/12), 11 links com aviso de nova aba em cada idioma, console sem erros.
 
 Não verificado: leitor de tela real (NVDA/VoiceOver) e Lighthouse, porque instalar ferramentas de teste está fora das regras do projeto.
+
+## Marco G: publicação (2026-12-08)
+
+- GitHub Pages ativado com fonte "GitHub Actions". Workflow passa a rodar a cada push em `main`.
+- Primeira execução: build e deploy com sucesso.
+- Endereço: https://carlosabdoamaral.github.io/lp-la-casa-brasil/ (e `/pt/`). Inspeção registrada no doc 10.

@@ -1,6 +1,6 @@
 # 10. Entrega final
 
-Estado em 2026-12-08. Este documento é completado no Marco G, depois da publicação e da inspeção do endereço real.
+Estado em 2026-12-08, depois da publicação e da inspeção do endereço real.
 
 ## O que foi entregue
 
@@ -15,9 +15,18 @@ Estado em 2026-12-08. Este documento é completado no Marco G, depois da publica
 | Item | Valor |
 |---|---|
 | Repositório | https://github.com/carlosabdoamaral/lp-la-casa-brasil (público) |
-| Endereço | https://carlosabdoamaral.github.io/lp-la-casa-brasil/ (a publicar no Marco G) |
+| Endereço | https://carlosabdoamaral.github.io/lp-la-casa-brasil/ (português em `/pt/`) |
+| Deploy | GitHub Actions, workflow `pages.yml`, a cada push em `main`. Primeira publicação em 2026-12-08: build e deploy com sucesso |
 | Modo | Demonstração com `noindex` |
-| Inspeção do endereço real | Pendente (Marco G) |
+| Inspeção do endereço real | Feita em 2026-12-08 (abaixo) |
+
+## Inspeção do site no ar (2026-12-08)
+
+- Página inicial, `/pt/`, CSS, JS, fontes, fotos, favicon, imagem de compartilhamento, `robots.txt` e `sitemap.xml` respondem 200.
+- No navegador: título e `noindex` corretos, as três fontes carregadas, foto do hero em AVIF, nenhum link interno sem destino, sem rolagem horizontal, console sem erros.
+- Selo de horário mostrou "Feriado · horario sujeto a cambios" (08/12 é feriado no Chile).
+- Capturas da página inteira no ar: `docs/capturas/marco-g-no-ar-1440-es.jpg` e `docs/capturas/marco-g-no-ar-390-pt.jpg`.
+- Aviso do GitHub Actions: as actions oficiais usadas (checkout, setup-node, configure-pages, upload-pages-artifact) ainda declaram Node 20 e o GitHub roda em Node 24. Não afeta o deploy hoje; atualizar as versões quando houver novas.
 
 ## Pendências que dependem do dono
 
